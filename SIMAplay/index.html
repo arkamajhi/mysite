@@ -1,0 +1,1956 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153a32">
+  <meta name="description" content="An offline forest management game and research session workspace.">
+  <title>SIMAplay · Forest Field Lab</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiA8cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMyIgZmlsbD0iIzE4NDgzYiIvPgogPHBhdGggZD0iTTI0IDcgMTEgMjdoN2wtNiA4aDEwdjZoNHYtNmgxMGwtNi04aDd6IiBmaWxsPSIjZDhlOGIzIi8+CiA8cGF0aCBkPSJtMjQgMTQtOCAxM2g4djhoMlYyNGw1IDN6IiBmaWxsPSIjNzlhODgyIiBvcGFjaXR5PSIuOCIvPgo8L3N2Zz4K" type="image/svg+xml">
+  <style>
+:root {
+  color-scheme: light;
+  --ink:#18392f; --muted:#53675d; --forest:#194335; --deep:#12352b;
+  --leaf:#d8e6b3; --paper:#f5f4ec; --white:#fffefa; --line:#d6ded1;
+  --gold:#a7652a; --teal:#267761; --shadow:0 10px 32px #1a38280c;
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); min-height:100vh; display:flex; flex-direction:column; }
+button,input,select,textarea { font:inherit }
+button { cursor:pointer; color:inherit }
+button:disabled { opacity:.48; cursor:not-allowed }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid #ad752f; outline-offset:3px }
+a { color:inherit }
+.topbar { height:76px; padding:0 clamp(20px,4vw,70px); background:var(--white); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:16px }
+.brand { display:flex; gap:11px; align-items:center; text-decoration:none }
+.brand strong { display:block; font-size:23px; letter-spacing:-1.3px; line-height:1 }
+.brand small { display:block; font-size:9px; font-weight:750; letter-spacing:2px; margin-top:5px; color:var(--muted) }
+.top-actions,.actions,.inline { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.local-badge,.chip { border:1px solid var(--line); border-radius:100px; padding:7px 12px; font-size:12px; font-weight:650; display:inline-flex; align-items:center; gap:7px; background:var(--white) }
+.local-badge i,.status-dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#4d8963 }
+.shell { width:min(1440px,100%); margin:0 auto; padding:clamp(20px,3vw,44px) clamp(20px,4vw,70px) 48px; flex:1 }
+.hero { position:relative; isolation:isolate; overflow:hidden; min-height:282px; border-radius:23px; background:var(--deep); color:#f6f7e9; display:flex; align-items:center; box-shadow:var(--shadow) }
+.hero-art { position:absolute; inset:0 0 0 40%; z-index:-1; background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMzQwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBzbGljZSI+CiA8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMjg1ODRhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTY3ODVjIi8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImhpbGwiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzY4ODM2NiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI0NGIzYSIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGcgaWQ9ImZpciI+PHBhdGggZD0iTS0yIDBoNHYtMTZsMTIgMi03LTEwIDUgMS04LTEyIDQgMUwwLTU0bC0xMCAyMCA0LTEtOCAxMiA1LTEtNyAxMCAxNC0yeiIvPjwvZz4KICA8ZyBpZD0icm91bmQiPjxwYXRoIGQ9Ik0tMiAwaDR2LTE4YzEzIDIgMTctMTEgOS0xNyAxLTEyLTE5LTE3LTIzLTQtMTAgNy02IDIyIDEwIDIxeiIvPjwvZz4KIDwvZGVmcz4KIDxwYXRoIGZpbGw9InVybCgjc2t5KSIgZD0iTTAgMGg4MDB2MzQwSDB6Ii8+CiA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM5Y2JhOGIiIG9wYWNpdHk9Ii4yNCIgc3Ryb2tlLXdpZHRoPSIxIj4KICA8cGF0aCBkPSJNMjUwIDBxODAgNjUgMTU1IDMydDE3MC05IDIyNSAzMU0yMzAgMHE5MCA4MiAxNzkgNDl0MTY4LTkgMjIzIDMwTTIwMCAwcTk3IDEwMCAyMTEgNjZ0MTcyLTYgMjE3IDI3TTE3NSAwcTExMCAxMTcgMjM3IDgzdDE3Ny00IDIxMSAyOE0xNTAgMHExMTUgMTMzIDI2NCAxMDB0MTgwLTIgMjA2IDMwIi8+CiAgPHBhdGggZD0iTTQ4MCAwcTQ1IDI4IDkzIDl0MTI4IDYgOTkgMTVNNTEyIDBxMzIgMTYgNzAgNHQxMTUgMSAxMDMgMTIiLz4KIDwvZz4KIDxjaXJjbGUgY3g9IjYwNSIgY3k9IjY4IiByPSIzMSIgZmlsbD0iI2UxY2Y4YiIgb3BhY2l0eT0iLjk1Ii8+CiA8cGF0aCBkPSJNMCAxODEgOTQgMTEwbDgxIDM0IDExMS03MyAxMTMgNzIgMTAyLTQ5IDg5IDU4IDExMS00MyA5OSA1NHYxNzdIMHoiIGZpbGw9IiM0MDZhNTMiLz4KIDxwYXRoIGQ9Ik0wIDIwOHE5NS03MyAyMDUtMzh0MTk2LTcgMTkwLTE1IDIwOS0xOXYyMTFIMHoiIGZpbGw9IiM1Mzc2NWEiLz4KIDxnIGZpbGw9IiMzNDViNDYiPgogIDx1c2UgaHJlZj0iI2ZpciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzAgMTk4KSBzY2FsZSguOCkiLz48dXNlIGhyZWY9IiNmaXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYzIDE4NSkgc2NhbGUoLjcpIi8+PHVzZSBocmVmPSIjZmlyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NCAxNzcpIHNjYWxlKC45KSIvPjx1c2UgaHJlZj0iI2ZpciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTI4IDE3Nykgc2NhbGUoLjY1KSIvPjx1c2UgaHJlZj0iI2ZpciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU2IDE3OSkgc2NhbGUoLjgpIi8+PHVzZSBocmVmPSIjZmlyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTggMTgzKSBzY2FsZSguNykiLz48dXNlIGhyZWY9IiNmaXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0MCAxOTApIHNjYWxlKC43KSIvPjx1c2UgaHJlZj0iI2ZpciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwIDE4NSkgc2NhbGUoLjgpIi8+PHVzZSBocmVmPSIjZmlyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMzIgMTc3KSBzY2FsZSguNykiLz48dXNlIGhyZWY9IiNmaXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM3OCAxNzEpIHNjYWxlKC44KSIvPjx1c2UgaHJlZj0iI2ZpciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDI2IDE2NSkgc2NhbGUoLjYpIi8+PHVzZSBocmVmPSIjZmlyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NjcgMTU2KSBzY2FsZSguNykiLz48dXNlIGhyZWY9IiNmaXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUxMCAxNTcpIHNjYWxlKC42KSIvPjx1c2UgaHJlZj0iI2ZpciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTQ5IDE1OSkgc2NhbGUoLjcpIi8+PHVzZSBocmVmPSIjZmlyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1OTUgMTY2KSBzY2FsZSguOCkiLz48dXNlIGhyZWY9IiNmaXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY0NyAxNTUpIHNjYWxlKC43KSIvPjx1c2UgaHJlZj0iI2ZpciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjg5IDE0Nykgc2NhbGUoLjkpIi8+PHVzZSBocmVmPSIjZmlyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3MzYgMTQzKSBzY2FsZSguNykiLz48dXNlIGhyZWY9IiNmaXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc3NSAxNDMpIHNjYWxlKC44KSIvPgogPC9nPgogPHBhdGggZD0iTTAgMjQ0cTEzMC01NCAyNzMtMjl0MjMxLTM0IDI5Ni0xM3YxNzJIMHoiIGZpbGw9InVybCgjaGlsbCkiLz4KIDxwYXRoIGQ9Ik0wIDI2OXExMzktNjMgMjY0LTI5dDIyOCAyIDMwOC00N3YxNDVIMHoiIGZpbGw9IiMzMTViNDIiLz4KIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk1YWM3OSIgb3BhY2l0eT0iLjQ1Ij4KICA8cGF0aCBkPSJNMCAyNzhxMTI4LTU4IDI2MS0yN3QyMzAgMiAzMDktNDVNMCAyOTBxMTI2LTU4IDI1OC0yN3QyMzEgMiAzMTEtNDRNMCAzMDNxMTI0LTU4IDI1NS0yOHQyMzUgMiAzMTAtNDNNMCAzMTdxMTIxLTU5IDI1MS0yOXQyNDAgMiAzMDktNDNNMCAzMzJxMTE3LTU5IDI0Ni0zMXQyNDYgMyAzMDgtNDIiLz4KIDwvZz4KIDxnIGZpbGw9IiMxOTNlMzAiPgogIDx1c2UgaHJlZj0iI2ZpciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTggMjg0KSBzY2FsZSgxLjcpIi8+PHVzZSBocmVmPSIjZmlyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1OSAyNjkpIHNjYWxlKDEuMzUpIi8+PHVzZSBocmVmPSIjZmlyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDUgMjU3KSBzY2FsZSgxLjUpIi8+PHVzZSBocmVmPSIjcm91bmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0OCAyNTIpIHNjYWxlKDEuMjUpIi8+PHVzZSBocmVmPSIjZmlyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxODkgMjUwKSBzY2FsZSgxLjMpIi8+PHVzZSBocmVmPSIjZmlyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzQgMjU1KSBzY2FsZSgxLjEpIi8+PHVzZSBocmVmPSIjZmlyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOTAgMjYxKSBzY2FsZSguOSkiLz48dXNlIGhyZWY9IiNmaXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUzMyAyMzMpIHNjYWxlKDEuMikiLz48dXNlIGhyZWY9IiNyb3VuZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTc5IDIyMCkgc2NhbGUoMS4xKSIvPjx1c2UgaHJlZj0iI2ZpciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjI5IDIxMSkgc2NhbGUoMS40KSIvPjx1c2UgaHJlZj0iI2ZpciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjczIDIwNSkgc2NhbGUoMS4zKSIvPjx1c2UgaHJlZj0iI2ZpciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzE3IDIwMikgc2NhbGUoMS43KSIvPjx1c2UgaHJlZj0iI2ZpciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzY1IDE5OSkgc2NhbGUoMS41KSIvPgogPC9nPgogPHBhdGggZD0iTTAgMzI1cTEzMC00NCAyNDUtMjF0MjI0LTYgMzMxLTM3djc5SDB6IiBmaWxsPSIjMTczOTJjIi8+Cjwvc3ZnPgo=") center right / cover no-repeat }
+.hero-art:after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,var(--deep),transparent 38%) }
+.hero-copy { padding:clamp(25px,4vw,58px); width:65%; }
+.eyebrow { font-size:10px; text-transform:uppercase; font-weight:800; letter-spacing:2px; color:var(--muted); margin:0 0 11px }
+.hero .eyebrow { color:#d5e4ad }
+h1,h2,h3,p { margin-top:0 }
+h1,h2.display { font-family:Georgia, "Times New Roman", serif; font-weight:400; letter-spacing:-.045em }
+h1 { font-size:clamp(39px,5.1vw,76px); line-height:1.04; margin-bottom:13px }
+.hero p { color:#e1eadc; line-height:1.55; margin:0; max-width:540px; font-size:clamp(15px,1.3vw,19px) }
+h2 { font-size:24px; letter-spacing:-.7px; margin-bottom:12px }
+h3 { font-size:17px; letter-spacing:-.3px; margin-bottom:8px }
+p { line-height:1.55; margin-bottom:12px }
+.muted,.hint { color:var(--muted) }
+.hint { font-size:13px; line-height:1.5 }
+.layout { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(270px,.8fr); gap:22px; margin-top:22px; align-items:start }
+.panel { background:var(--white); border:1px solid var(--line); border-radius:18px; padding:clamp(19px,2.1vw,30px); box-shadow:var(--shadow); min-width:0 }
+.panel h2:last-child,.panel p:last-child { margin-bottom:0 }
+.field { display:grid; gap:6px; margin-bottom:16px }
+.field label,.field-label { font-weight:700; font-size:13px }
+input,select,textarea { width:100%; min-width:0; border:1px solid #bac9bb; background:#fff; border-radius:9px; padding:11px 12px; color:var(--ink) }
+textarea { resize:vertical; min-height:78px }
+.fields2 { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+.primary,.secondary,.ghost,.danger { border-radius:10px; padding:11px 17px; font-weight:700; font-size:14px; border:1px solid transparent; line-height:1.3 }
+.primary { background:var(--forest); color:white; }
+.primary:hover:not(:disabled) { background:#235d47 }
+.secondary { background:#e9efe1; border-color:#cddbc5 }
+.secondary:hover:not(:disabled) { background:#dce8d1 }
+.ghost { background:transparent; border-color:var(--line) }
+.ghost:hover:not(:disabled) { background:#e9efe1 }
+.danger { background:#fff2eb; border-color:#e4b7a3; color:#843c20 }
+.wide { width:100% }
+.rule-list { display:grid; gap:15px; margin-top:18px }
+.rule { display:grid; grid-template-columns:37px 1fr; gap:12px; align-items:start }
+.rule b { display:block; margin-bottom:3px }
+.rule p { font-size:13px; color:var(--muted); margin:0 }
+.symbol { width:36px; height:36px; border-radius:11px; display:grid; place-items:center; background:#e4ecd8; color:var(--forest); font-weight:800 }
+.symbol.gold { background:#f4e3c9; color:#825019 }
+.symbol.teal { background:#dcece4; color:#226a54 }
+.divider { border:0; border-top:1px solid var(--line); margin:20px 0 }
+.notice { border-left:3px solid #b38543; background:#f7eddc; padding:12px 14px; border-radius:8px; color:#68451e; font-size:13px; line-height:1.5 }
+.info { border-left-color:#4d8963; background:#e8f0df; color:#315540 }
+.session-head { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; margin-bottom:20px; flex-wrap:wrap }
+.session-head h1 { font-size:clamp(32px,3.8vw,54px); margin-bottom:5px }
+.game-layout { display:grid; grid-template-columns:190px minmax(0,1fr); gap:20px }
+.rail { display:flex; flex-direction:column; gap:8px; align-self:start }
+.rail-item { display:flex; gap:11px; align-items:center; padding:12px 10px; border-radius:12px; color:var(--muted) }
+.rail-item .num { width:33px; height:33px; flex:none; border:1px solid #c4d2c3; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:750 }
+.rail-item strong { display:block; font-size:14px }
+.rail-item small { font-size:11px }
+.rail-item.active { background:var(--forest); color:white }
+.rail-item.active .num { background:#d8e6b3; color:var(--deep); border-color:transparent }
+.rail-item.done .num { background:#dce9d5; border-color:transparent; color:var(--forest) }
+.game-content { min-width:0 }
+.metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:14px 0 }
+.metric { background:var(--white); border:1px solid var(--line); border-radius:13px; padding:13px 15px }
+.metric span { display:block; font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.8px }
+.metric strong { display:block; font-size:clamp(20px,2.3vw,30px); letter-spacing:-1px; margin-top:4px; font-variant-numeric:tabular-nums }
+.board-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(235px,.8fr); gap:16px; align-items:start }
+.board-panel { padding:18px }
+.panel-title { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px }
+.panel-title h2,.panel-title h3 { margin:0 }
+.parcels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px }
+.parcel { min-width:0; text-align:left; border:1.5px solid #c5d3bc; background:#e1e9ce; border-radius:13px; padding:0; overflow:hidden; position:relative; transition:border-color .15s,transform .15s }
+.parcel:hover { border-color:#52765e; transform:translateY(-2px) }
+.parcel.selected { border:2px solid #245e42; box-shadow:0 0 0 2px #a9c790 }
+.parcel-art { display:block; width:100%; aspect-ratio:1.32; background:#d8e5c4 }
+.parcel-meta { padding:8px 9px 10px; background:var(--white); display:block }
+.parcel-meta strong,.parcel-meta small { display:block; overflow-wrap:anywhere }
+.parcel-meta strong { font-size:13px }
+.parcel-meta small { font-size:11px; color:var(--muted); margin-top:2px }
+.parcel-number { position:absolute; top:7px; left:7px; width:25px; height:25px; border-radius:8px; display:grid; place-items:center; font-weight:800; font-size:12px; background:#fffef0ed; color:var(--deep) }
+.choice { display:block; width:100%; text-align:left; padding:12px; border-radius:11px; background:#fff; border:1px solid var(--line); margin:8px 0 }
+.choice strong,.choice small { display:block }
+.choice small { color:var(--muted); font-size:12px; margin-top:3px; line-height:1.4 }
+.choice.on { background:#e6efdc; border-color:#528361; box-shadow:inset 3px 0 #39744c }
+.checkline { display:flex; align-items:flex-start; gap:10px; font-size:14px; line-height:1.5 }
+.checkline input { width:auto; margin:4px 0 0; accent-color:var(--forest) }
+.bottom-bar { margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap }
+.role-chip { background:#f3e5cd; color:#734715; border-color:#e5cda9 }
+.role-chip.eco { background:#dceee4; color:#215c47; border-color:#bcdacb }
+.indicator-list { margin-top:17px }
+.indicator { display:grid; grid-template-columns:1fr auto; gap:4px; font-size:12px; margin:9px 0 }
+.indicator>div { grid-column:1/-1; height:5px; background:#e0e8d9; border-radius:8px; overflow:hidden }
+.indicator i { display:block; height:100%; background:#669268; border-radius:8px }
+.species-guide { margin-top:17px; border-top:1px solid var(--line); padding-top:13px }
+.species-guide summary { cursor:pointer; font-weight:700; font-size:14px }
+.species-guide table { margin-top:8px }
+.species-guide th,.species-guide td { padding:7px 5px }
+[hidden] { display:none !important }
+.center-card { max-width:760px; margin:20px auto; }
+.curtain { text-align:center; padding:clamp(32px,6vw,80px) 25px; }
+.curtain .symbol { margin:0 auto 20px; width:58px; height:58px; font-size:24px }
+.curtain h1 { font-size:clamp(34px,4vw,55px) }
+.timer { font-size:clamp(56px,9vw,100px); font-family:Georgia,serif; font-variant-numeric:tabular-nums; letter-spacing:-5px; margin:12px 0; color:var(--forest) }
+.discussion-steps { text-align:left; max-width:450px; margin:18px auto; display:grid; gap:8px }
+.discussion-steps div { padding:10px 12px; border-radius:9px; background:#edf2e7; color:var(--muted); font-size:14px }
+.discussion-steps div.active { background:var(--forest); color:white }
+.quiz-option { display:flex; gap:10px; align-items:center; border:1px solid var(--line); padding:12px; border-radius:10px; margin:9px 0; cursor:pointer }
+.quiz-option:has(input:checked) { background:#e6efdc; border-color:#528361 }
+.quiz-option input { width:auto; accent-color:var(--forest) }
+.progress { height:7px; border-radius:10px; background:#dbe4d5; overflow:hidden; margin:14px 0 22px }
+.progress span { display:block; height:100%; background:#54875d; border-radius:10px }
+.event-card { background:#e9eddf; border:1px solid #bdcbb4; padding:20px; border-radius:14px; margin:15px 0 }
+.event-card h2 { font-family:Georgia,serif; font-weight:400; font-size:31px }
+table { border-collapse:collapse; width:100%; font-size:13px }
+th,td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top }
+th { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.7px }
+.table-wrap { overflow:auto }
+.footer { border-top:1px solid var(--line); color:var(--muted); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:16px clamp(20px,4vw,70px); font-size:12px }
+dialog { width:min(650px,calc(100% - 32px)); max-height:85vh; border:1px solid var(--line); border-radius:18px; background:var(--white); color:var(--ink); padding:25px; box-shadow:0 22px 70px #10281d44 }
+dialog::backdrop { background:#10281e99 }
+.modal-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px }
+.modal-head h2 { margin:0 }
+#toast { position:fixed; bottom:18px; right:18px; max-width:min(400px,90vw); background:var(--deep); color:white; padding:12px 17px; border-radius:10px; box-shadow:var(--shadow); z-index:20; display:none; font-size:14px }
+#toast.show { display:block }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+@media(max-width:1050px) {
+  .game-layout { grid-template-columns:1fr }
+  .rail { flex-direction:row; overflow:auto }
+  .rail-item { flex:1; min-width:105px }
+}
+@media(max-width:760px) {
+  .topbar { height:66px }
+  .local-badge { display:none }
+  .hero { min-height:235px; align-items:flex-start }
+  .hero-copy { width:85%; padding:24px }
+  .hero-art { inset:0 0 0 25%; opacity:.7 }
+  .hero-art:after { background:linear-gradient(90deg,var(--deep),#12352b77 75%,transparent) }
+  .layout,.board-layout { grid-template-columns:1fr }
+  .rail-item { padding:8px; gap:6px; min-width:90px }
+  .rail-item small { display:none }
+  .rail-item .num { width:25px; height:25px }
+  .fields2 { grid-template-columns:1fr }
+  .parcels { gap:6px }
+  .parcel-meta { padding:6px }
+  .metrics { gap:6px }
+  .metric { padding:10px 8px }
+  .metric span { font-size:9px }
+}
+@media(prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important } }
+
+/* Field missions and live parcel feedback */
+.mission-strip { display:flex; align-items:center; gap:13px; padding:15px 17px; border:1px solid #b9ceb2; background:linear-gradient(110deg,#e1ead5,#f4f3e7); border-radius:15px; flex-wrap:wrap; }
+.mission-number { display:grid; place-items:center; width:45px; height:45px; flex:none; border-radius:13px; background:var(--forest); color:var(--leaf); font:700 19px Georgia,serif; }
+.mission-strip .eyebrow { margin:0 0 3px; font-size:9px; }
+.mission-strip strong { font:400 23px Georgia,serif; }
+.mission-strip p { margin:2px 0 0; font-size:13px; color:var(--muted); }
+.mission-stage { margin-left:auto; font-size:11px; font-weight:750; text-transform:uppercase; letter-spacing:1px; color:var(--muted); }
+.field-intel,.series-toggle { border:1px solid #b9cbb6; border-radius:100px; background:#fffefa; padding:8px 12px; font-size:12px; font-weight:700; }
+.field-intel:hover,.series-toggle:hover { background:#e2ebd8; }
+.role-reminder { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:12px; margin:0 0 15px; border:1px solid #e2c99e; background:#f6ead4; color:#704916; text-align:left; }
+.role-reminder.ecological { background:#e0eee4; color:#215b44; border-color:#b9d6c3; }
+.role-token { flex:none; width:34px; height:34px; display:grid; place-items:center; border-radius:10px; background:#fff9; font-weight:850; font-size:18px; }
+.role-reminder b,.role-reminder small { display:block; }
+.role-reminder small { font-size:12px; line-height:1.45; margin-top:2px; }
+.preview-card { border:1px solid #c9d8bd; border-radius:11px; background:#eff3e7; padding:12px; margin-top:15px; font-size:13px; }
+.preview-card .eyebrow { margin-bottom:5px; font-size:9px; }
+.preview-card p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+.intel-list { display:grid; gap:8px; margin:15px 0; }
+.intel-list div { background:#edf2e7; border-radius:10px; padding:12px; }
+.intel-list p { font-size:13px; margin:3px 0 0; color:var(--muted); }
+.parcel-art { transition:filter .2s ease; }
+.parcel:hover .parcel-art { filter:saturate(1.18); }
+.parcel.selected .parcel-art { filter:saturate(1.08); }
+.event-stage { position:relative; overflow:hidden; padding:clamp(28px,5vw,65px) 25px; border:1px solid #8da78f; border-radius:24px; text-align:center; background:radial-gradient(ellipse at 50% 10%,#416d54,#173b30 72%); color:#f4f5e8; }
+.event-stage .eyebrow,.event-stage .hint { color:#d5e5c4; }
+.event-stage h2 { font:400 clamp(29px,4vw,47px) Georgia,serif; margin:10px 0; }
+.event-stage p { max-width:480px; margin:10px auto 18px; }
+.event-stage .primary { background:#d8e6b3; color:#18392f; }
+.event-orbit { width:95px; height:95px; margin:0 auto 25px; border:1px solid #a6c38c; border-radius:50%; display:grid; place-items:center; box-shadow:0 0 0 10px #d8e6b31a,0 0 0 20px #d8e6b30d; }
+.event-orbit span { font:400 46px Georgia,serif; color:#d8e6b3; }
+.revealed .event-orbit { animation:dispatch-in .45s ease-out both; }
+@keyframes dispatch-in { from { transform:scale(.75) rotate(-12deg); opacity:.25; } to { transform:scale(1) rotate(0); opacity:1; } }
+/* End-of-session dashboard */
+.dashboard { margin:20px 0; }
+.dashboard-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:24px; align-items:center; }
+.chart-panel { min-width:0; background:#f1f4eb; border-radius:16px; padding:12px; }
+.radar { display:block; width:100%; max-width:560px; margin:auto; overflow:visible; }
+.chart-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
+.series-toggle { display:inline-flex; align-items:center; gap:7px; }
+.series-toggle i { width:10px; height:10px; border-radius:50%; background:#236b55; }
+.series-1 i { background:#a15e23; }
+.series-toggle[aria-pressed="false"] { opacity:.55; text-decoration:line-through; }
+.outcome-table th[scope="row"] { text-transform:none; letter-spacing:0; font-size:13px; color:var(--ink); }
+.outcome-table td { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.outcome-table tbody tr:nth-child(even) { background:#f1f4eb; }
+.round-review { border:1px solid var(--line); border-radius:11px; padding:12px; margin:8px 0; }
+.round-review summary { font-weight:700; cursor:pointer; }
+.round-line { display:flex; gap:12px; flex-wrap:wrap; justify-content:space-between; border-top:1px solid var(--line); padding:10px 0; font-size:13px; }
+@media(max-width:850px) { .dashboard-grid { grid-template-columns:1fr; } }
+@media(max-width:600px) { .mission-stage { margin-left:0; } .mission-strip { gap:8px; } .top-actions { gap:5px; } }
+@media(prefers-reduced-motion:reduce) { .revealed .event-orbit { animation:none; } }
+.stress-button { margin-top:9px; }
+.stress-controls { display:flex; gap:8px; flex-wrap:wrap; margin:15px 0; }
+.stress-controls [aria-pressed="true"] { background:var(--forest); color:white; }
+.stress-options { display:grid; gap:12px; }
+.stress-option { padding:13px; border:1px solid var(--line); background:#f1f4eb; border-radius:11px; }
+.stress-option span { font-size:12px; color:var(--muted); }
+.stress-track { height:10px; background:#dce4d5; border-radius:8px; overflow:hidden; margin:7px 0; }
+.stress-track i { height:100%; display:block; background:#468367; border-radius:8px; transition:width .2s ease; }
+@media(prefers-reduced-motion:reduce) { .stress-track i { transition:none; } }
+.assessment-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.assessment-card { background:#f0f3e9; padding:16px; border-radius:12px; }
+.score-row { display:grid; grid-template-columns:1fr auto; gap:5px; font-size:13px; margin:12px 0; }
+.score-track { grid-column:1/-1; height:10px; background:#d8e2d2; border-radius:8px; overflow:hidden; }
+.score-track i { display:block; height:100%; background:#468367; border-radius:8px; }
+.score-row:nth-of-type(3) .score-track i { background:#a15e23; }
+@media(max-width:650px) { .assessment-grid { grid-template-columns:1fr; } }
+
+/* Persistent session controls */
+[hidden] { display:none !important }
+.player-status { position:sticky; top:0; z-index:15; background:#173d30; color:#f7f8e9; box-shadow:0 3px 12px #16392b25 }
+.status-inner,.dock-inner { width:min(1440px,100%); margin:auto; padding:9px clamp(20px,4vw,70px); display:flex; align-items:center; justify-content:space-between; gap:12px }
+.status-phase { font-size:12px; font-weight:750; letter-spacing:.5px; color:#d5e5bb }
+.player-chips { display:flex; gap:8px; flex-wrap:wrap }
+.player-chip { display:flex; align-items:center; gap:7px; padding:6px 10px; border:1px solid #63816e; border-radius:10px; color:#d2dfd2; font-size:13px }
+.player-chip.current { background:#e2edc8; border-color:#e2edc8; color:#18392f }
+.player-dot { width:8px; height:8px; border-radius:50%; background:#789182; flex:none }
+.current .player-dot { background:#327350; box-shadow:0 0 0 3px #32735025 }
+.player-chip small { font-size:11px }
+.status-role { border-left:1px solid #91aa88; padding-left:7px; font-weight:750 }
+.action-dock { position:fixed; bottom:0; left:0; right:0; z-index:20; background:var(--white); border-top:1px solid #b9c9b8; box-shadow:0 -5px 25px #18392f14; padding-bottom:env(safe-area-inset-bottom) }
+.dock-inner { min-height:65px }
+.dock-hint { color:var(--muted); font-size:13px; font-weight:650 }
+body.has-dock { padding-bottom:85px }
+body.has-dock #app [data-act="unlock"],
+body.has-dock #app [data-act="start-round"],
+body.has-dock #app [data-act="lock-plan"],
+body.has-dock #app [data-act="quiz-back"],
+body.has-dock #app [data-act="quiz-next"],
+body.has-dock #app [data-act="reveal-event"],
+body.has-dock #app [data-act="event-next"],
+body.has-dock #app [data-act="begin-post"],
+body.has-dock #timerActions,
+body.has-dock #checksForm button[type="submit"],
+body.has-dock #app .role-reminder { display:none }
+#toast { bottom:90px; z-index:25 }
+
+/* A quiet, centered assessment */
+.quiz-head .session-head { display:block; text-align:center; max-width:760px; margin:0 auto 22px }
+.quiz-head .session-head > div { width:100% }
+.quiz-panel { max-width:760px; margin:0 auto }
+.quiz-panel h2 { margin:24px 0 6px; font-size:clamp(22px,3vw,32px) }
+.answer-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:18px }
+.answer-card { display:flex; align-items:center; gap:12px; text-align:left; border:1px solid #c5d3c3; border-radius:13px; padding:15px; background:white; min-height:70px }
+.answer-card:hover,.choice:hover { border-color:#528361 }
+.answer-card.chosen { background:#e2edcf; border-color:#39744c; box-shadow:inset 0 0 0 1px #39744c }
+.answer-key { width:31px; height:31px; border-radius:9px; display:grid; place-items:center; background:#edf2e8; font-weight:800; flex:none }
+.chosen .answer-key { background:var(--forest); color:white }
+.keypad-grid .answer-card { border-radius:7px; box-shadow:0 3px 0 #c5d3c3 }
+.keypad-grid .answer-key { width:38px; height:38px; border:1px solid #aebfad; font-size:17px }
+.answer-select { margin-top:8px }
+.processing { max-width:640px; margin:8vh auto; text-align:center }
+.processing-spinner { width:66px; height:66px; border:6px solid #d5e3c9; border-top-color:#39744c; border-radius:50%; margin:0 auto 24px; animation:processing-spin .85s linear infinite }
+@keyframes processing-spin { to { transform:rotate(360deg) } }
+
+/* Field decisions */
+.game-layout { grid-template-columns:1fr; gap:12px }
+.rail { flex-direction:row; overflow:auto; gap:6px }
+.rail-item { flex:1; min-width:105px; padding:8px 10px; gap:8px }
+.rail-item .num { width:27px; height:27px }
+.rail-item small { display:none }
+.mission-strip { border-left:5px solid #39744c; padding:12px 16px }
+.mission-strip strong { font:700 clamp(20px,2.4vw,29px) Georgia,serif; color:var(--deep) }
+.species-choice { display:flex; align-items:center; gap:12px; padding:7px; overflow:hidden }
+.species-portrait { display:block; width:clamp(62px,7vw,92px); height:auto; flex:none; border-radius:8px }
+.species-choice > span { min-width:0 }
+.risk-console { border:1px solid #b7cbb4; background:#eef3e7; border-radius:16px; padding:16px 19px; margin:12px 0; scroll-margin-top:110px }
+.risk-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap }
+.risk-head .eyebrow { margin-bottom:3px }
+.risk-head h2 { margin:0; font-size:21px }
+.risk-switch { display:flex; gap:5px; flex-wrap:wrap }
+.risk-switch button { background:var(--white); border:1px solid #b7cbb4; border-radius:20px; font-size:12px; font-weight:700; padding:7px 11px }
+.risk-switch [aria-pressed="true"] { color:white; background:var(--forest); border-color:var(--forest) }
+.risk-bars { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:15px 0 8px }
+.risk-row { display:grid; gap:5px; font-size:13px; min-width:0 }
+.risk-row > span { font-size:12px; font-variant-numeric:tabular-nums; color:var(--muted) }
+.risk-track { height:15px; border-radius:5px; background:#dce5d6; overflow:hidden }
+.risk-total { display:block; height:100%; background:#d59a50; border-radius:5px; overflow:hidden }
+.risk-total i { display:block; height:100%; background:#398361; transition:width .2s ease }
+.risk-console .hint { margin:0; font-size:11px }
+.risk-jump { margin-top:10px }
+@media(max-width:760px) {
+  .status-inner { flex-direction:column; align-items:stretch; gap:4px; padding:6px 12px }
+  .status-phase { font-size:10px }
+  .player-chips { flex-wrap:nowrap; gap:5px }
+  .player-chip { flex:1; flex-wrap:wrap; gap:4px; padding:5px 7px; font-size:12px }
+  .status-role { border:0; padding:0; width:100%; font-size:11px }
+  .dock-inner { padding:8px 12px; gap:6px; flex-wrap:wrap }
+  .dock-hint { font-size:11px; width:100% }
+  .dock-inner .actions { width:100%; gap:6px }
+  .dock-inner button { flex:1; padding:9px 10px; font-size:13px }
+  body.has-dock { padding-bottom:110px }
+  .answer-grid,.risk-bars { grid-template-columns:1fr }
+  .risk-bars { gap:9px }
+  .risk-row { grid-template-columns:minmax(90px,1fr) minmax(75px,1fr); align-items:center }
+  .risk-row > span { grid-column:2 }
+}
+@media(prefers-reduced-motion:reduce) {
+  .processing-spinner { animation-duration:2s }
+  .risk-total i { transition:none }
+}
+/* Keep the role explanation beside private reasoning. */
+body.has-dock #app .role-reminder { display:flex }
+body.has-dock #app .session-head .role-chip { display:none }
+
+/* Forest introduction */
+.tutorial-panel { max-width:790px; margin:0 auto }
+.tutorial-panel h2 { font:700 clamp(27px,4vw,40px) Georgia,serif; margin:18px 0 8px }
+.tutorial-intro { font-size:17px; line-height:1.55 }
+.tutorial-progress { display:flex; gap:5px; margin:12px 0 }
+.tutorial-progress span { height:6px; flex:1; background:#dce4d5; border-radius:5px }
+.tutorial-progress .filled { background:#39744c }
+.tutorial-trees { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0 }
+.tutorial-trees > div { background:#eef3e7; border-radius:12px; overflow:hidden; text-align:center }
+.tutorial-trees svg { width:100%; height:clamp(70px,13vw,135px); border-radius:0 }
+.tutorial-trees b { display:block; font-size:13px; padding:8px 3px }
+.term-list { display:grid; gap:10px; margin:16px 0 }
+.term-list > div { background:#eef3e7; border-left:3px solid #63936a; padding:11px 14px; border-radius:7px }
+.term-list dt { font-weight:800 }
+.term-list dd { margin:4px 0 0; color:var(--muted); line-height:1.5; font-size:14px }
+
+/* Calendar advancement */
+.advance-content { text-align:center; padding:8px 8px 4px }
+.advance-content .actions { justify-content:center }
+.calendar-scene { display:grid; place-items:center; perspective:500px; height:140px }
+.calendar-page { width:112px; height:110px; border-radius:12px; background:#fffefa; border:2px solid #aac19e; box-shadow:0 6px 0 #b5c7aa,0 11px 0 #d3ddc9; overflow:hidden; transform-origin:top; animation:calendar-flip .38s ease-in-out infinite }
+.calendar-page > div { background:#39744c; color:white; padding:7px; font-size:11px; font-weight:800; letter-spacing:2px }
+.calendar-page b { display:block; font:700 45px Georgia,serif; padding:9px }
+@keyframes calendar-flip { 0%,100% { transform:rotateX(0) } 48% { transform:rotateX(-14deg) } 52% { transform:rotateX(12deg) } }
+
+/* Plot decisions */
+.core-task { font-size:clamp(16px,1.8vw,22px); line-height:1.4; background:#e5eedc; border-radius:10px; padding:12px 16px; margin:10px 0 }
+.core-task b { display:block; color:#356444; font-size:11px; text-transform:uppercase; letter-spacing:1.4px; margin-bottom:3px }
+.metric.balance { background:#e1edd6; border-color:#a6c299 }
+.metric.over-budget { background:#fae3d6; border-color:#b96942 }
+.metric.balance strong { transition:color .2s,transform .2s; font-variant-numeric:tabular-nums }
+.bulk-panel { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:14px 0; padding:12px 15px; border:1px solid var(--line); background:var(--white); border-radius:12px }
+.bulk-panel small { display:block; color:var(--muted); font-size:12px; margin-top:3px }
+.plot-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:stretch }
+.plot-card { min-width:0; border:1px solid var(--line); border-radius:15px; overflow:hidden; background:var(--white); box-shadow:var(--shadow) }
+.plot-card.planned { border-color:#a4bc9b }
+.plot-heading { display:flex; align-items:center; justify-content:space-between; gap:6px; padding:12px 14px }
+.plot-heading .eyebrow { margin:0 0 2px; font-size:9px }
+.plot-heading h3 { margin:0; font-size:20px }
+.plot-state,.shield-badge { font-size:11px; font-weight:750; border-radius:20px; padding:5px 8px; background:#eef1e8; color:var(--muted); white-space:nowrap; display:inline-flex; align-items:center; gap:4px }
+.shield-badge { color:#245d43; background:#dcebcf }
+.shield-icon { width:17px; height:17px; flex:none }
+.plot-land { height:clamp(70px,8vw,120px); overflow:hidden; background:#dce8d1 }
+.plot-land .parcel-art { height:100%; width:100%; aspect-ratio:auto }
+.plot-body { padding:13px }
+.plot-choices { display:grid; gap:6px; margin-top:7px }
+.species-options { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.plot-option { background:#fff; border:1px solid var(--line); border-radius:9px; padding:6px; min-width:0; text-align:left; transition:background .15s,border-color .15s,transform .15s }
+.plot-option:hover,.cover-button:hover { border-color:#528361 }
+.plot-option:active,.cover-button:active { transform:scale(.97) }
+.plot-option.chosen { background:#e0edd4; border-color:#39744c; box-shadow:inset 0 0 0 1px #39744c }
+.plot-option b,.plot-option small { display:block; overflow-wrap:anywhere }
+.plot-option b { font-size:12px; line-height:1.25; margin:4px 0 2px }
+.plot-option small { font-size:10px; color:var(--muted); line-height:1.3 }
+.plot-option .species-portrait { width:100%; border-radius:5px }
+.thin-options { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.thin-options .plot-option { padding:10px }
+.thin-options .plot-option b { font-size:15px }
+.thin-options .plot-option small { font-size:12px }
+.plot-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:12px }
+.cover-button,.plot-risk { display:inline-flex; align-items:center; gap:5px; border:1px solid #b7cbb4; border-radius:9px; background:#f3f6ed; font-size:12px; font-weight:700; padding:7px 9px }
+.cover-button.on { background:#dcebcf; color:#245d43; border-color:#61936a }
+.cover-button:not(.on) .shield-icon { color:#809287 }
+.plot-risk { border-color:transparent; background:transparent; color:#356444; text-decoration:underline; text-underline-offset:3px }
+.reason-panel { margin-top:15px }
+.risk-controls { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:12px }
+.risk-plot-label { display:flex; gap:7px; align-items:center; font-size:13px; font-weight:700 }
+.risk-plot-label select { width:auto; padding:5px 10px }
+.risk-tiles { display:grid; grid-template-columns:repeat(10,1fr); gap:3px }
+.risk-tiles i { aspect-ratio:1; border-radius:3px; background:#dce5d6 }
+.risk-tiles .remaining,.legend-dot.green { background:#398361 }
+.risk-tiles .lost,.legend-dot.amber { background:#d59a50 }
+.legend-dot { display:inline-block; width:9px; height:9px; border-radius:2px; margin:0 2px 0 5px }
+#toast { z-index:25 }
+@media(max-width:1050px) { .plot-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:600px) {
+  .plot-grid { grid-template-columns:1fr }
+  .plot-land { height:85px }
+  .plot-option .species-portrait { max-height:72px }
+  .bulk-panel .actions { gap:5px }
+  .bulk-panel button { font-size:12px; padding:8px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .calendar-page { animation:none }
+  .plot-option,.metric.balance strong { transition:none }
+}
+@keyframes balance-pop { from { transform:translateY(3px); opacity:.65 } to { transform:translateY(0); opacity:1 } }
+.metric.balance strong { animation:balance-pop .22s ease-out }
+@media(prefers-reduced-motion:reduce) { .metric.balance strong { animation:none } }
+
+/* Player assignments */
+.brief-player-heading { display:flex; flex-direction:column; gap:3px; margin-bottom:13px }
+.brief-player-heading strong { font-size:clamp(23px,3vw,34px); line-height:1.15; letter-spacing:-.7px }
+.brief-player-heading span { font-size:clamp(14px,1.5vw,19px); font-weight:700; color:var(--muted); overflow-wrap:anywhere }
+.brief-role .role-chip { font-size:clamp(17px,2vw,24px); font-weight:800; padding:9px 14px; white-space:normal; line-height:1.25 }
+.brief-player p { font-size:clamp(15px,1.3vw,18px) }
+
+/* Live budget and compact plot selections */
+.floating-budget { width:min(1440px,100%); margin:auto; padding:6px clamp(20px,4vw,70px) 9px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px }
+.floating-budget > div { background:#294e3d; border:1px solid #557660; border-radius:8px; padding:5px 10px; min-width:0 }
+.floating-budget small,.floating-budget b { display:block }
+.floating-budget small { font-size:10px; color:#d5e5bb; font-weight:650 }
+.floating-budget b { font-size:clamp(15px,1.7vw,23px); font-variant-numeric:tabular-nums; line-height:1.2 }
+.floating-budget > div:last-child { background:#dcebcf; color:#18392f; border-color:#a6c299 }
+.floating-budget > div:last-child small { color:#356444 }
+.floating-budget.over-budget > div:last-child { background:#f6d5bd; color:#743c21 }
+.selected-species { grid-template-columns:1fr }
+.selected-species .plot-option { display:flex; flex-direction:column; align-items:flex-start }
+.selected-species .species-portrait { height:68px; width:90px; object-fit:cover }
+.change-species { border:0; background:transparent; color:#286142; padding:7px 0; font-size:13px; font-weight:750; text-decoration:underline; text-underline-offset:3px }
+.plot-exposure { background:#f0f3e9; border-radius:9px; padding:9px 10px; margin:9px 0 }
+.exposure-heading { display:flex; justify-content:space-between; align-items:center; gap:5px; font-size:12px }
+.exposure-heading span { font-size:10px; color:var(--muted) }
+.exposure-track { height:7px; background:#d5e5ce; border-radius:6px; overflow:hidden; margin:6px 0 }
+.exposure-track i { display:block; height:100%; background:#b77538; transition:width .2s }
+.plot-exposure strong,.plot-exposure small { display:block }
+.plot-exposure strong { font-size:14px }
+.plot-exposure small,.plot-exposure.pending { font-size:11px; color:var(--muted); line-height:1.4 }
+.reason-summary { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap }
+.reason-summary p { margin:3px 0 0 }
+#questionModal .question-prompt { font-size:clamp(19px,2.4vw,27px); line-height:1.35 }
+#questionModal .actions { margin-top:14px }
+#questionModal textarea { margin-top:6px }
+@media(max-width:760px) {
+  .floating-budget { padding:3px 12px 6px; gap:4px }
+  .floating-budget > div { padding:4px 6px }
+  .floating-budget small { font-size:9px }
+}
+@media(prefers-reduced-motion:reduce) { .exposure-track i { transition:none } }
+.selected-species .plot-option { display:grid; grid-template-columns:74px 1fr; column-gap:10px; align-items:center }
+.selected-species .species-portrait { grid-row:1/3; width:74px; height:58px }
+.selected-species .plot-option small { align-self:start }
+
+/* Illustrated learning and handoffs */
+.visual-sequence { display:flex; align-items:center; justify-content:center; gap:clamp(5px,2vw,18px); padding:14px; margin:14px 0; border-radius:14px; background:#edf3e6 }
+.visual-step { display:grid; justify-items:center; gap:4px; min-width:0; text-align:center; font-size:12px }
+.visual-icon { width:52px; height:56px; flex:none }
+.visual-step .visual-icon { animation:visual-rise .65s ease both }
+.visual-step:nth-of-type(2) .visual-icon { animation-delay:.16s }
+.visual-step:nth-of-type(3) .visual-icon { animation-delay:.32s }
+.visual-arrow { color:#608064; font-size:22px; animation:visual-pulse 1.8s ease-in-out infinite }
+@keyframes visual-rise { from { opacity:.3; transform:translateY(7px) scale(.9) } to { opacity:1; transform:none } }
+@keyframes visual-pulse { 50% { transform:translateX(4px); opacity:.6 } }
+.pass-scene { max-width:380px; margin:12px auto; color:#53745b }
+.pass-scene svg { width:100%; display:block }
+.pass-person { fill:#769477 }
+.pass-device { fill:#244d3a; stroke:#e9f1dc; stroke-width:2; animation:pass-device 2.4s ease-in-out infinite }
+.pass-arrow { opacity:.75 }
+@keyframes pass-device { 0%,12% { transform:translateX(-92px) } 60%,85% { transform:translateX(92px) } 100% { transform:translateX(-92px) } }
+.handoff-name { font-size:clamp(22px,3vw,34px); margin:4px 0 8px; overflow-wrap:anywhere }
+.future-section { margin:16px 0; padding:16px; background:var(--white); border:1px solid var(--line); border-radius:15px }
+.future-section h2 { margin-bottom:5px }
+.future-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px }
+.future-card { border:1px solid #c5d3c3; border-radius:11px; background:#f1f5eb; overflow:hidden }
+.future-card summary { display:flex; align-items:center; gap:9px; cursor:pointer; padding:10px; list-style:none }
+.future-card summary::-webkit-details-marker { display:none }
+.future-card summary .visual-icon { width:37px; height:42px }
+.future-card summary b,.future-card summary small { display:block }
+.future-card summary small { color:var(--muted); font-size:11px; line-height:1.35; margin-top:3px }
+.future-card summary i { margin-left:auto; font-style:normal; font-size:18px }
+.future-card[open] summary i { transform:rotate(180deg) }
+.future-detail { padding:0 12px 10px; font-size:13px }
+.future-detail p { margin:5px 0 0 }
+.future-loss-track { height:8px; background:#dce7d3; border-radius:5px; overflow:hidden }
+.future-loss-track i { display:block; height:100%; background:#bc8245; animation:visual-rise .4s ease }
+.top-actions { gap:6px }
+@media(max-width:850px) {
+  .future-grid { grid-template-columns:1fr }
+  .topbar { height:auto; min-height:66px; padding-top:8px; padding-bottom:8px; flex-wrap:wrap }
+  .top-actions .ghost { font-size:11px; padding:6px 8px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .visual-step .visual-icon,.visual-arrow,.pass-device,.future-loss-track i { animation:none }
+  .pass-device { transform:none }
+}
+.pass-scene.reverse svg { transform:scaleX(-1) }
+.opening-year .calendar-page { animation:year-zero-reveal .8s ease-out both }
+@keyframes year-zero-reveal { from { transform:rotateX(-80deg) translateY(-12px); opacity:.25 } to { transform:rotateX(0) translateY(0); opacity:1 } }
+.future-card[open] { background:#e9f1df }
+.plot-option,.cover-button,.change-species { transition:background .15s,transform .15s,border-color .15s }
+.plot-option:active,.cover-button:active,.change-species:active { transform:scale(.97) }
+@media(prefers-reduced-motion:reduce) {
+  .opening-year .calendar-page { animation:none }
+  .plot-option,.cover-button,.change-species { transition:none }
+}
+/* Calendar stops at the destination */
+.calendar-scene.finished .calendar-page { animation:none; transform:none }
+/* Thinning trade-offs */
+.thinning-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.thin-choice { display:flex; flex-direction:column; gap:5px; padding:11px !important; height:100% }
+.thin-choice > b { font-size:17px }
+.thin-figures,.tradeoff { display:block; font-size:12px; line-height:1.4 }
+.thin-figures strong { font-size:16px }
+.tradeoff { border-top:1px solid #cbd9c5; padding-top:5px; color:var(--muted) }
+.tradeoff b { display:inline; color:#285a43; margin-right:3px }
+.thin-note { font-size:11px; color:var(--muted); line-height:1.4; margin:7px 0 }
+@media(max-width:850px) { .thinning-grid { grid-template-columns:1fr } }
+@media(max-width:420px) { .thin-choice { padding:8px !important } }
+/* Decision state is visible across the entire plot header. */
+.plot-card.unplanned { border:2px solid #c58a39; background:#fffaf0 }
+.plot-card.unplanned .plot-heading { background:#f7e6c6 }
+.plot-card.planned { border:2px solid #568467; background:#f7fbf3 }
+.plot-card.planned .plot-heading { background:#dfecd6 }
+.plot-badges { display:flex; flex-direction:column; align-items:flex-end; gap:4px }
+.plot-decision { display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:800; border-radius:20px; padding:5px 8px; white-space:nowrap }
+.plot-decision.pending { background:#f1d8a8; color:#64400f }
+.plot-decision.decided { background:#c9e2bf; color:#214d32 }
+.plot-decision span { font-size:15px; line-height:1 }
+.plot-progress { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; background:var(--white); border:1px solid var(--line); border-radius:12px; padding:11px 15px; margin:12px 0 }
+.plot-progress small { display:block; font-size:12px; color:var(--muted); margin-top:3px }
+.plot-progress-segments { display:flex; gap:5px }
+.plot-progress-segments i { width:clamp(15px,3vw,34px); height:9px; border-radius:5px; background:#d09a4c }
+.plot-progress-segments i.decided { background:#43805a }
+
+</style>
+  
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SIMAplay home">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiA8cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxMyIgZmlsbD0iIzE4NDgzYiIvPgogPHBhdGggZD0iTTI0IDcgMTEgMjdoN2wtNiA4aDEwdjZoNHYtNmgxMGwtNi04aDd6IiBmaWxsPSIjZDhlOGIzIi8+CiA8cGF0aCBkPSJtMjQgMTQtOCAxM2g4djhoMlYyNGw1IDN6IiBmaWxsPSIjNzlhODgyIiBvcGFjaXR5PSIuOCIvPgo8L3N2Zz4K" alt="" width="42" height="42">
+      <span><strong>SIMAplay</strong><small>FOREST FIELD LAB</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="local-badge"><i></i> Local workspace</span>
+      <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Sound on</button>
+      <button class="ghost" id="voiceBtn" type="button" aria-pressed="true">Voice on</button>
+      <button class="ghost" id="readBtn" type="button">Read instructions</button>
+      <button class="ghost" id="toolsBtn" type="button" hidden>Session tools</button>
+      <button class="ghost" id="guideBtn" type="button">Game guide</button>
+    </div>
+  </header>
+  <aside id="playerStatus" class="player-status" aria-label="Session status" hidden></aside>
+  <main id="app" class="shell"></main>
+  <nav id="actionDock" class="action-dock" aria-label="Current step actions" hidden>
+    <div class="dock-inner"><div id="dockHint" class="dock-hint"></div><div id="dockActions" class="actions"></div></div>
+  </nav>
+  <input id="importFile" type="file" accept=".json,application/json" hidden>
+  <dialog id="questionModal" aria-labelledby="questionTitle"><div id="questionBody"></div></dialog>
+  <dialog id="modal"><div id="modalBody"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>This game needs JavaScript enabled in your browser.</noscript>
+  <footer class="footer"><span>SIMAplay · Forest Field Lab</span><span>Study prototype · Local data only</span></footer>
+<script>
+/* SIMAplay study prototype. All calculations are local and illustrative. */
+(function (root) {
+  "use strict";
+  const VERSION = 1;
+  const SPECIES = {
+    PI: { name: "Scots pine", short: "Pine", color: "#b86f3b", v30: 100, g45: 100, g60: 150, water: 72, dead: 6 },
+    SP: { name: "Norway spruce", short: "Spruce", color: "#28745a", v30: 115, g45: 115, g60: 170, water: 59, dead: 8 },
+    BI: { name: "Silver birch", short: "Birch", color: "#b39445", v30: 85, g45: 85, g60: 130, water: 82, dead: 5 }
+  };
+  const EVENTS = [
+    { id: "MAMMAL", title: "Mammal grazing", type: "damage", fraction: 0.4,
+      detail: "Young pine and birch lose 40% of their live stocking. Spruce is unaffected. This event is uninsured." },
+    { id: "STORM", title: "Storm damage", type: "damage", fraction: 0.4,
+      detail: "Storms remove 40% of the remaining live stock on each parcel. Existing cover pays the modeled value of lost standing timber." },
+    { id: "PRICE", title: "Timber price fall", type: "price", delta: -10,
+      detail: "Timber prices fall by €10/m³ for subsequent harvests through year 60." }
+  ];
+  const YEARS = [0, 30, 45, 60];
+  const copy = x => JSON.parse(JSON.stringify(x));
+  const round = x => Math.round(x * 100) / 100;
+  const sum = (xs, fn) => xs.reduce((a, x) => a + fn(x), 0);
+  const coverCost = year => year === 45 ? 1000 : 500;
+  function initialState() {
+    return { year: 0, cash: 8000, price: 0, flows: [], harvest: 0,
+      plots: Array.from({length: 6}, (_, i) => ({ id: i + 1, species: null, live: 0, stock: 0, dead: 0, covered: false, snapshots: [] })) };
+  }
+  function emptyPlan(state) {
+    return state.plots.map(p => ({ action: "", cover: p.covered ? "C" : "N" }));
+  }
+  function validate(state, plan) {
+    if (!Array.isArray(plan) || plan.length !== 6) return "A plan must contain six parcels.";
+    if (![0,30,45].includes(state.year)) return "There is no decision at this year.";
+    for (let i=0; i<6; i++) {
+      const m = plan[i], p = state.plots[i];
+      if (!m || (state.year === 0 ? !Object.hasOwn(SPECIES, m.action) : !["T","D"].includes(m.action)))
+        return "Choose an action for every parcel.";
+      if (!(p.covered ? m.cover === "C" : ["Y","N"].includes(m.cover))) return "Check insurance choices.";
+    }
+    const cost = (state.year === 0 ? 6000 : 0) + plan.filter(m => m.cover === "Y").length * coverCost(state.year);
+    if (cost > state.cash + 0.001) return "Your plan exceeds the cash available before harvesting.";
+    return "";
+  }
+  function flow(s, year, amount, label, plot) {
+    s.cash = round(s.cash + amount);
+    s.flows.push({year, amount: round(amount), label, plot});
+  }
+  function harvest(s, p, fraction, sawShare, year) {
+    const volume = p.stock * fraction;
+    const price = (20 + s.price) * (1-sawShare) + (50+s.price) * sawShare;
+    const receipts = round(volume * price);
+    p.stock = Math.max(0, p.stock-volume);
+    s.harvest += volume;
+    flow(s, year, receipts, "Harvest", p.id);
+    return { plot: p.id, volume: round(volume), receipts };
+  }
+  function snapshot(s, year) {
+    for (const p of s.plots) {
+      p.snapshots.push({year, stock:p.stock, live:p.live, dead:p.dead,
+        carbon: Math.min(100, p.stock/300*100),
+        deadwood: Math.min(100, p.dead/50*100),
+        water: SPECIES[p.species].water * (0.65 + 0.35*p.live) });
+    }
+  }
+  function grow(s, year) {
+    for (const p of s.plots) {
+      const sp = SPECIES[p.species];
+      const increment = (year === 30 ? sp.v30 : year === 45 ? sp.g45 : sp.g60) * p.live;
+      p.stock += increment;
+      p.dead += sp.dead * p.live * (year === 30 ? 1 : 0.5);
+    }
+    snapshot(s, year);
+    s.year = year;
+  }
+  function applyEvent(s, index) {
+    const e = EVENTS[index], details = [];
+    if (e.type === "price") {
+      s.price = e.delta;
+      return [{text:"Price change applied to future sales.", payout:0}];
+    }
+    for (const p of s.plots) {
+      if (e.id === "MAMMAL" && p.species === "SP") continue;
+      const loss = p.stock * e.fraction;
+      p.stock *= 1-e.fraction;
+      p.live *= 1-e.fraction;
+      p.dead += loss;
+      const payout = e.id === "STORM" && p.covered ? round(loss * (20 + 30*0.15)) : 0;
+      if (payout) flow(s, s.year, payout, "Storm insurance payout", p.id);
+      details.push({plot:p.id, lostVolume:round(loss), live:round(p.live), payout});
+    }
+    return details;
+  }
+  function resolve(state, plan) {
+    const error = validate(state, plan);
+    if (error) throw new Error(error);
+    const s = copy(state), year = s.year, sales = [];
+    for (let i=0; i<6; i++) {
+      const p=s.plots[i], m=plan[i];
+      if (year === 0) {
+        p.species=m.action; p.live=1;
+        flow(s, year, -1000, "Planting", p.id);
+      }
+      if (m.cover === "Y") {
+        flow(s, year, -coverCost(year), "Insurance premium", p.id);
+        p.covered=true;
+      }
+      if (year > 0 && m.action === "T")
+        sales.push(harvest(s,p,year === 30 ? 0.5 : 2/3,year === 30 ? 0.15 : 0.5,year));
+    }
+    const event=EVENTS[YEARS.indexOf(year)];
+    const effects=applyEvent(s, YEARS.indexOf(year));
+    grow(s, YEARS[YEARS.indexOf(year)+1]);
+    return { state:s, event:copy(event), effects, sales };
+  }
+  function finish(state) {
+    if (state.year !== 60) throw new Error("Final harvest is not ready.");
+    const s=copy(state);
+    for (const p of s.plots) harvest(s,p,1,0.75,60);
+    const samples=s.plots.flatMap(p=>p.snapshots);
+    const avg=key=>round(sum(samples,x=>x[key])/samples.length);
+    const npv=round(sum(s.flows,f=>f.amount/Math.pow(1.03,f.year)));
+    return {state:s, metrics:{npv, cash:round(s.cash), timber:round(s.harvest),
+      carbon:avg("carbon"), deadwood:avg("deadwood"), water:avg("water")}};
+  }
+  const FORMS = {
+    A: [
+      ["What does a 20% chance of storm damage mean for one parcel?",["Damage is certain once in five years","The parcel has a 1 in 5 chance of damage","Exactly 20% of its trees will be damaged"],1],
+      ["A pest event has a 30% chance and would cause €1,000 loss. What is the expected loss?",["€300","€700","€1,000"],0],
+      ["A storm has a 25% chance and causes €3,000 loss. Full cover costs €500. Ignoring other costs, which has lower expected cost?",["No cover, €750","Cover, €500","Both cost €500"],1],
+      ["A loss of €2,000 has a 20% chance. Insurance costs €200 and leaves €500 loss if an event occurs. What is total expected cost with cover?",["€100","€200","€300"],2],
+      ["Two independent seasons each have a 10% damage chance. What is the chance of at least one event?",["19%","20%","1%"],0],
+      ["Of 40 parcels hit by a storm, 12 had serious damage. Among the hit parcels, what percentage had serious damage?",["12%","30%","40%"],1],
+      ["Risk rises from 10% to 15%. What is the absolute increase?",["50 percentage points","15 percentage points","5 percentage points"],2],
+      ["A model gives a likely yield range of 80–120 m³. What can you conclude?",["Every outcome will fall in that range","The range expresses uncertainty about yield","Yield must equal 100 m³"],1]
+    ],
+    B: [
+      ["What does a 40% chance of pest damage mean for one parcel?",["Exactly 40% of its trees will be damaged","Damage is certain this year","The parcel has a 4 in 10 chance of damage"],2],
+      ["A storm has a 20% chance and would cause €1,500 loss. What is the expected loss?",["€1,200","€300","€1,500"],1],
+      ["A pest event has a 30% chance and causes €2,000 loss. Full cover costs €450. Ignoring other costs, which has lower expected cost?",["Cover, €450","No cover, €600","Both cost €450"],0],
+      ["A loss of €3,000 has a 20% chance. Insurance costs €250 and leaves €500 loss if an event occurs. What is total expected cost with cover?",["€350","€250","€100"],0],
+      ["Two independent seasons each have a 20% damage chance. What is the chance of at least one event?",["40%","4%","36%"],2],
+      ["Of 50 parcels hit by pests, 15 had serious damage. Among the hit parcels, what percentage had serious damage?",["15%","30%","50%"],1],
+      ["Risk rises from 20% to 28%. What is the absolute increase?",["8 percentage points","40 percentage points","28 percentage points"],0],
+      ["A model gives a likely yield range of 60–100 m³. What can you conclude?",["Yield must equal 80 m³","Every outcome will fall in that range","The range expresses uncertainty about yield"],2]
+    ]
+  };
+  function score(form, answers) {
+    return FORMS[form].reduce((n,q,i)=>n+(answers[i] === q[2] ? 1 : 0),0);
+  }
+  // A hypothetical comparison tool. It never advances or changes the forest.
+  function stressOptions(state, plotIndex, lossFraction) {
+    if(![0,30,45].includes(state.year) || !state.plots[plotIndex] ||
+       !Number.isFinite(lossFraction) || lossFraction<0 || lossFraction>1) throw new Error("Invalid stress test");
+    const plot=state.plots[plotIndex];
+    if(state.year===0) return Object.entries(SPECIES).map(([id,sp])=>({
+      id,label:sp.name,standing:sp.v30,remaining:round(sp.v30*(1-lossFraction)),cost:1000
+    }));
+    const fraction=state.year===30?0.5:2/3;
+    return [["T","Standard thinning",plot.stock*(1-fraction)],["D","Defer thinning",plot.stock]].map(([id,label,stock])=>({
+      id,label,standing:round(stock),remaining:round(stock*(1-lossFraction)),cost:0
+    }));
+  }
+  function indicators(plot) {
+    if(!plot.species)return null;
+    const sp=SPECIES[plot.species];
+    return {carbon:Math.min(100,plot.stock/300*100),deadwood:Math.min(100,plot.dead/50*100),
+      water:sp.water*(0.65+0.35*plot.live)};
+  }
+  const api={VERSION,SPECIES,EVENTS,YEARS,FORMS,copy,initialState,emptyPlan,validate,resolve,finish,score,coverCost,indicators,stressOptions};
+  if (typeof module !== "undefined" && module.exports) module.exports=api;
+  root.SimaEngine=api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
+
+</script>
+  <script>
+window.SIMAPLAY_STANDALONE=true;
+(function () {
+  "use strict";
+  const E=window.SimaEngine, app=document.getElementById("app");
+  const KEY="simaplay.session.v1", LEDGER="simaplay.allocations.v1";
+  const phases=["pre","assigning","brief","onboarding","advancing","initial","interaction","final","event","harvest","post","checks","results"];
+  const roleNames={F:"Financial Steward",E:"Ecological Steward"};
+  const cellNames={
+    AS:"Aligned · silent", AD:"Aligned · discussion",
+    DS:"Divergent · silent", DD:"Divergent · discussion"
+  };
+  const years=[0,30,45];
+  const $=id=>document.getElementById(id);
+  const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const money=n=>new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
+  const num=n=>new Intl.NumberFormat("en-IE",{maximumFractionDigits:1}).format(n);
+  const stamp=()=>new Date().toISOString();
+  const rand=()=>{
+    if(window.crypto && window.crypto.getRandomValues) {
+      const a=new Uint32Array(1); window.crypto.getRandomValues(a); return a[0]/4294967296;
+    }
+    return Math.random();
+  };
+  const shuffle=a=>{ for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a; };
+  let session=null, landing=false, selected=0, quizIndex=0, storageOK=true, toastHandle, modalAction=null;
+  let changingPlots=new Set();
+  let assignmentHandle=null, advanceHandle=null, advanceTicker=null, advanceReady=false, riskLoss=0.2, riskView="bars", riskScenario="storm", lastDockMarkup="", lastStatusMarkup="";
+  function load(key, fallback) {
+    try {const v=localStorage.getItem(key);return v?JSON.parse(v):fallback;} catch(e){storageOK=false;return fallback;}
+  }
+  function store(key,value) {
+    try {localStorage.setItem(key,JSON.stringify(value));return true;}catch(e){storageOK=false;return false;}
+  }
+  function freshLedger(){return {formsUsed:0, bags:{A:[],B:[]}, allocated:0};}
+  let ledger=load(LEDGER,freshLedger());
+  if(!ledger || !ledger.bags || !Array.isArray(ledger.bags.A) || !Array.isArray(ledger.bags.B)) ledger=freshLedger();
+  let audioPrefs=load("simaplay.audio.v1",{sound:true,voice:true}),audioContext=null,spoken=null;
+  if(!audioPrefs || typeof audioPrefs.sound!=="boolean" || typeof audioPrefs.voice!=="boolean")audioPrefs={sound:true,voice:true};
+  function playerName(i){return session?.players[i]?.nickname || "Player "+(i+1);}
+  function localVoice(){
+    const synth=window.speechSynthesis;
+    if(!synth || !synth.getVoices)return null;
+    return synth.getVoices().filter(v=>v.localService).find(v=>/^en(-|_)/i.test(v.lang)) || null;
+  }
+  function soundCue(kind="select"){
+    if(!audioPrefs.sound)return;
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio)return;
+    try{
+      audioContext ||= new Audio();
+      if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+      const tones={select:[520],species:[440,660],cover:[580,780],remove:[520,360],next:[440,550,660],handoff:[392,523],time:[330,440,554]};
+      const now=audioContext.currentTime;
+      (tones[kind]||tones.select).forEach((hz,i)=>{
+        const osc=audioContext.createOscillator(),gain=audioContext.createGain(),t=now+i*.085;
+        osc.type="sine";osc.frequency.value=hz;gain.gain.setValueAtTime(0,t);
+        gain.gain.linearRampToValueAtTime(.035,t+.012);gain.gain.exponentialRampToValueAtTime(.001,t+.09);
+        osc.connect(gain);gain.connect(audioContext.destination);osc.start(t);osc.stop(t+.1);
+      });
+    }catch(e){}
+  }
+  function stopSpeech(){
+    if(window.speechSynthesis)window.speechSynthesis.cancel();
+    spoken=null;
+  }
+  function speak(text,force=false){
+    if(!audioPrefs.voice && !force)return;
+    const voice=localVoice(),Utterance=window.SpeechSynthesisUtterance;
+    if(!voice || !Utterance){if(force)toast("An offline English voice is unavailable on this device.");return;}
+    try{
+      stopSpeech();spoken=new Utterance(text);spoken.voice=voice;spoken.lang=voice.lang;
+      spoken.rate=.92;spoken.volume=1;window.speechSynthesis.speak(spoken);
+    }catch(e){if(force)toast("Voice playback is unavailable.");}
+  }
+  function instructions(){
+    if(!session || landing)return "Set up a pair using study codes. Choose Begin session to start.";
+    if(session.handoff)return "Pass the device to "+playerName(session.player)+". "+playerName(session.player)+", select Continue when you are ready.";
+    const p=session.players[session.player],phase=session.phase;
+    if(phase==="brief")return "Both players, review your assigned roles. Then select Learn forest basics.";
+    if(phase==="onboarding"){
+      const t=tutorialPages[session.tutorialStep||0];return t.title+". "+t.intro+" "+t.terms.map(x=>x[0]+". "+x[1]).join(" ");
+    }
+    if(phase==="opening")return "Year zero. Your forest cycle is about to begin. Each player will choose a species for six plots and may add storm cover.";
+    if(["initial","final"].includes(phase))return playerName(session.player)+", work privately. "+(p.forest.year===0?
+      "Choose a tree species for each of your six plots. You may add storm cover.":"Choose whether to thin or keep the trees on each of your six plots.")+
+      " Review your budget and save a short reason before locking your plan.";
+    if(phase==="interaction")return session.assignment.cell[1]==="D"?
+      "Both players may discuss their priorities and trade-offs during the timer. Record final choices privately afterward.":
+      playerName(session.player)+", decide in silence. Review your role, compare alternatives and choose independently.";
+    if(["pre","post"].includes(phase))return playerName(session.player)+", answer each question privately. Choose one answer and continue.";
+    if(phase==="checks")return "Complete the private study checks and save your answers.";
+    if(phase==="advancing")return "Time is advancing to year "+[30,45,60][session.round]+".";
+    if(phase==="event")return "Both plans are locked. Reveal the field report when you are ready.";
+    if(phase==="harvest")return "The final harvest is complete. Begin the private post-game questions.";
+    return phase==="results"?"The session is complete. Export the study records.":"Preparing the player roles.";
+  }
+  function announce(){speak(instructions());}
+  function audioChrome(){
+    $("soundBtn").textContent=audioPrefs.sound?"Sound on":"Sound off";
+    $("voiceBtn").textContent=audioPrefs.voice?"Voice on":"Voice off";
+    $("soundBtn").setAttribute?.("aria-pressed",String(audioPrefs.sound));
+    $("voiceBtn").setAttribute?.("aria-pressed",String(audioPrefs.voice));
+  }
+  function passIllustration(to){
+    return '<div class="pass-scene '+(to===0?"reverse":"")+'" aria-hidden="true"><svg viewBox="0 0 360 125">'+
+      '<g class="pass-person left"><circle cx="45" cy="30" r="15"/><path d="M17 104V76q0-28 28-28t28 28v28z"/></g>'+
+      '<g class="pass-person right"><circle cx="315" cy="30" r="15"/><path d="M287 104V76q0-28 28-28t28 28v28z"/></g>'+
+      '<g class="pass-device"><rect x="163" y="34" width="34" height="58" rx="6"/><path d="M170 44h20v34h-20z"/></g>'+
+      '<path class="pass-arrow" d="M112 110h135m-13-9 13 9-13 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>';
+  }
+  function save(){if(session) store(KEY,session);store(LEDGER,ledger);}
+  function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastHandle);toastHandle=setTimeout(()=>el.classList.remove("show"),3500);}
+  function modal(title,body,button,action) {
+    modalAction=action||null;
+    $("modalBody").innerHTML='<div class="modal-head"><h2>'+esc(title)+'</h2><button class="ghost" data-act="close">Close</button></div>'+body+
+      (button?'<div class="actions"><button class="primary" data-act="modal-confirm">'+esc(button)+'</button></div>':"");
+    if(!$("modal").open) $("modal").showModal();
+  }
+  function closeModal(){if($("modal").open)$("modal").close();modalAction=null;}
+  function confirmModal(title,body,label,fn){modal(title,'<p>'+esc(body)+'</p>',label,fn);}
+  function guide() {
+    modal("Game guide",`
+      <p>Each player manages six hectares over a 60-year forest cycle. Your role card sets the outcome you pay particular attention to.</p>
+      <details class="species-guide"><summary>Forest glossary</summary><dl class="term-list">${tutorialPages.flatMap(t=>t.terms).map(([term,meaning])=>'<div><dt>'+esc(term)+'</dt><dd>'+esc(meaning)+'</dd></div>').join("")}</dl></details>
+      <div class="rule-list">
+       <div class="rule"><span class="symbol">0</span><div><b>Plant</b><p>Choose pine, spruce or birch for each parcel. Planting costs €1,000 per parcel.</p></div></div>
+       <div class="rule"><span class="symbol">30</span><div><b>First thinning</b><p>Choose standard thinning or defer. You may insure eligible parcels before harvesting.</p></div></div>
+       <div class="rule"><span class="symbol">45</span><div><b>Second thinning</b><p>Review the updated forest and cash. Choose thinning or deferral and any new cover.</p></div></div>
+       <div class="rule"><span class="symbol">60</span><div><b>Final harvest</b><p>Remaining timber is harvested automatically. Results appear after the posttest.</p></div></div>
+      </div><hr class="divider">
+      <p>At each decision, record an initial plan and a reason privately. Follow the silent or discussion instructions for three minutes. Then record your final plan and reason. Each player keeps their own choices. Use Field intel and the what-if stress test to inspect risks. A timer can be skipped, with the skip recorded in the session log.</p>
+      <details class="species-guide"><summary>Possible risks</summary>
+       <p class="hint" style="margin-top:8px">Mammal grazing affects young pine and birch. Storm damage can affect every species. Timber prices can change before future harvests. Events are revealed after plans are locked.</p>
+      </details>
+      <p class="hint">Insurance costs €500 per parcel at years 0 and 30, and €1,000 at year 45. In this prototype it pays for modeled storm losses and lasts to harvest. Other events are uninsured. All values come from the illustrative local model.</p>`);
+  }
+  const tutorialPages=[
+    {title:"Your six plots",intro:"A plot is one piece of land. Each of your six plots covers one hectare, roughly the size of a football pitch plus its surrounding space.",terms:[
+      ["Planting","Choose which tree species to grow on each plot. In this game each plot starts empty and planting costs €1,000."],
+      ["Species","A type of tree. Scots pine, Norway spruce and silver birch have different modeled growth and ecological indicators."]]},
+    {title:"Thinning or keeping trees",intro:"Thinning means removing some trees from a stand while leaving the rest growing. The game offers a standard thinning or a choice to keep the trees for later.",terms:[
+      ["Thin","Sell part of the standing timber now. The remaining trees continue to grow in the model."],
+      ["Do not thin","Keep the standing trees for the next stage. There is no immediate timber sale from this plot."]]},
+    {title:"Harvest and timber",intro:"Harvesting means cutting trees for wood. Thinning is a partial harvest. At year 60, the game automatically harvests all remaining timber.",terms:[
+      ["Standing volume","The amount of wood still growing, measured in cubic metres (m³). It is an estimate in the game."],
+      ["Earnings","Money received from selling harvested wood. The estimate uses the current modeled timber price."]]},
+    {title:"Money and insurance",intro:"Your cash pays for planting and new insurance. The balance changes as you plan. Harvest receipts arrive when the plan is carried out.",terms:[
+      ["Insurance","Optional storm cover for a plot. A shield marks covered plots. Cover costs €500 at years 0 and 30, or €1,000 at year 45, and lasts to final harvest."],
+      ["What is covered","In this model, cover pays for storm damage to standing timber. Grazing and timber price changes are not covered. Trees can still be damaged."]]},
+    {title:"Risk and uncertainty",intro:"Future growth and prices can change. Use the what-if comparison to see how different levels of damage could affect standing timber. The examples are scenarios, not probabilities.",terms:[
+      ["Risk","A possible event and its consequences. Storms, grazing and price changes can affect different parts of a plan."],
+      ["Uncertainty","We do not know the exact outcome in advance. The 0%, 20% and 40% views show hypothetical loss levels. Reports are revealed after both plans are locked."]]}
+  ];
+  function visualIcon(kind){
+    const tree='<path d="M25 5 10 29h8L7 45h15v12h6V45h15L32 29h8z" fill="#43805a"/>';
+    const stump='<path d="M15 38h20v12H15z" fill="#9b7049"/><ellipse cx="25" cy="38" rx="10" ry="4" fill="#c69e6a"/>';
+    const shapes={
+      plot:'<path d="M4 35 25 25 47 35 25 47z" fill="#96b685"/>'+tree,
+      tree,stump,
+      logs:'<path d="M9 34 31 16 42 23 20 42z" fill="#93623e"/><ellipse cx="15" cy="38" rx="9" ry="7" fill="#d2a679"/><path d="M16 45 38 27 48 34 26 52z" fill="#93623e"/><ellipse cx="21" cy="48" rx="9" ry="6" fill="#d2a679"/>',
+      shield:'<path d="M25 5 44 12v15c0 13-9 22-19 28C15 49 6 40 6 27V12z" fill="#43805a"/><path d="m15 29 7 7 14-17" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/>',
+      coins:'<ellipse cx="25" cy="43" rx="17" ry="7" fill="#ad7731"/><ellipse cx="25" cy="36" rx="17" ry="7" fill="#c79947"/><ellipse cx="25" cy="29" rx="17" ry="7" fill="#e1b45c"/>',
+      storm:'<path d="M10 28q-8-14 8-17 8-11 19 1 13 0 12 16z" fill="#71879a"/><path d="m13 34-4 9m18-9-4 9m18-9-4 9" stroke="#5485aa" stroke-width="4" stroke-linecap="round"/>',
+      grazing:tree+'<path d="M37 46q9-14 16-8l-5 8-2 9h-5l-1-8-7 6" fill="#a97545"/>',
+      price:'<path d="M6 48h43M8 13l15 13 10-5 14 19m-11-3 11 3 2-11" fill="none" stroke="#a66c36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+    };
+    return '<svg class="visual-icon" viewBox="0 0 58 60" aria-hidden="true">'+(shapes[kind]||tree)+'</svg>';
+  }
+  function tutorialVisual(step){
+    const items=[
+      [["plot","Six plots"],["tree","Choose species"]],
+      [["tree","Standing trees"],["stump","Thin some"],["tree","Keep growing"]],
+      [["tree","Standing timber"],["logs","Harvest wood"]],
+      [["coins","Pay premium"],["shield","Storm cover"]],
+      [["storm","Storm"],["grazing","Grazing"],["price","Price fall"]]
+    ][step];
+    return '<div class="visual-sequence" aria-label="Illustrated example">'+items.map(([icon,label],i)=>
+      (i?'<span class="visual-arrow" aria-hidden="true">→</span>':"")+
+      '<div class="visual-step">'+visualIcon(icon)+'<b>'+label+'</b></div>').join("")+'</div>';
+  }
+  function tutorialPage(){
+    const step=Math.max(0,Math.min(tutorialPages.length-1,session.tutorialStep||0)),t=tutorialPages[step];
+    app.innerHTML=header("Forest basics","A short introduction for everyone · Read together before the first decision.")+
+      '<section class="panel tutorial-panel"><div class="eyebrow">Topic '+(step+1)+' of '+tutorialPages.length+'</div>'+
+      '<div class="tutorial-progress" aria-label="Topic '+(step+1)+' of '+tutorialPages.length+'">'+tutorialPages.map((_,i)=>'<span class="'+(i<=step?"filled":"")+'"></span>').join("")+'</div>'+
+      '<h2>'+esc(t.title)+'</h2><p class="tutorial-intro">'+esc(t.intro)+'</p>'+tutorialVisual(step)+
+      (step===0?'<div class="tutorial-trees">'+Object.entries(E.SPECIES).map(([id,sp])=>'<div>'+speciesPortrait(id)+'<b>'+esc(sp.name)+'</b></div>').join("")+'</div>':"")+
+      '<dl class="term-list">'+t.terms.map(([term,meaning])=>'<div><dt>'+esc(term)+'</dt><dd>'+esc(meaning)+'</dd></div>').join("")+'</dl>'+
+      '<p class="hint">You can reopen the glossary at any time using Game guide.</p></section>';
+  }
+  function openingPage(){
+    app.innerHTML=header("Your forest begins","The first decision takes place at year 0.");
+    $("modalBody").innerHTML='<section class="advance-content opening-year"><div class="eyebrow">Forest timeline</div>'+
+      '<h2>Welcome to year 0</h2><div class="calendar-scene" aria-hidden="true"><div class="calendar-page"><div>YEAR</div><b>0</b></div></div>'+
+      '<p>You have six empty plots and €8,000. Choose a species for each plot and decide whether to add storm cover.</p>'+
+      '<button class="primary" data-act="enter-year-zero">Enter year 0 →</button></section>';
+    if(!$("modal").open)$("modal").showModal();
+  }
+  function advancePage(){
+    const from=years[session.round],to=[30,45,60][session.round];
+    app.innerHTML=header("Time is moving forward","Your plans have been carried out. The forest advances to the next stage.");
+    clearTimeout(advanceHandle);clearInterval(advanceTicker);advanceReady=false;
+    const reduced=typeof window.matchMedia==="function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("modalBody").innerHTML='<section class="advance-content"><div class="eyebrow">Forest timeline</div>'+
+      '<h2>Years are passing</h2><div id="advanceCalendar" class="calendar-scene" aria-hidden="true"><div class="calendar-page"><div>YEAR</div><b id="calendarYear">'+from+'</b></div></div>'+
+      '<p id="advanceText" role="status" aria-live="polite">From year '+from+' to year '+to+'. The trees grow as the forest advances.</p>'+
+      '<div class="actions"><button class="primary" id="advanceContinue" data-act="advance-continue" disabled>Enter year '+to+' →</button></div></section>';
+    if(!$("modal").open)$("modal").showModal();
+    const start=Date.now(),duration=1900;
+    advanceTicker=setInterval(()=>{
+      const progress=Math.min(1,(Date.now()-start)/duration);
+      $("calendarYear").textContent=String(Math.round(from+(to-from)*progress));
+    },55);
+    if(reduced)finishAdvanceAnimation(to);
+    else advanceHandle=setTimeout(()=>finishAdvanceAnimation(to),duration);
+  }
+  function finishAdvanceAnimation(to){
+    clearTimeout(advanceHandle);clearInterval(advanceTicker);advanceReady=true;
+    $("calendarYear").textContent=String(to);
+    $("advanceCalendar")?.classList.add("finished");
+    $("advanceContinue").disabled=false;
+    $("advanceText").textContent="Year "+to+" reached. Continue to the next stage.";
+  }
+  function completeAdvance(){
+    closeModal();advanceReady=false;
+    if(session.round<2){session.round++;startRound();}
+    else{session.players.forEach(p=>{p.result=E.finish(p.forest);});setPhase("harvest");}
+  }
+  function roleBadge(role){return '<span class="chip role-chip '+(role==="E"?"eco":"")+'">'+esc(role)+' · '+roleNames[role]+'</span>';}
+  function setPhase(phase,player=0,handoff=false) {
+    session.phase=phase;session.player=player;session.handoff=handoff;session.clock=null;
+    session.updated=stamp();selected=0;quizIndex=0;session.quizIndex=0;save();render();window.scrollTo(0,0);
+    if(handoff)soundCue("handoff");else if(phase==="opening" || phase==="advancing")soundCue("time");
+    announce();
+  }
+  function newSession(pairId,mode,cell,variant,practice=false,requestedForm="auto",answerMode="cards",names=[]) {
+    const formOrder=practice?"A":(mode==="manual" && ["A","B"].includes(requestedForm)?requestedForm:(ledger.formsUsed%2===0?"A":"B"));
+    if(!practice){ledger.formsUsed++;}
+    const players=[1,2].map(n=>({id:pairId+"-"+n,nickname:Array.from(String(names[n-1]||"")).filter(c=>c.charCodeAt(0)>=32 && c.charCodeAt(0)!==127).join("").trim().slice(0,24),role:null,forest:E.initialState(),
+      pre:{answers:Array(8).fill(null),form:formOrder},
+      post:{answers:Array(8).fill(null),form:formOrder==="A"?"B":"A"},
+      rounds:[], checks:null, result:null}));
+    visibleSeries=[true,true];
+    session={version:1,id:pairId,practice,created:stamp(),updated:stamp(),mode,requestedCell:cell,variant,
+      formOrder,answerMode:["cards","dropdown","keypad"].includes(answerMode)?answerMode:"cards",quizIndex:0,assignment:null,phase:"pre",player:0,handoff:true,round:0,clock:null,
+      pending:[null,null],event:null,log:[],players};
+    landing=false;
+    if(practice){beginAssignment();}
+    else setPhase("pre",0,true);
+  }
+  function beginAssignment() {
+    setPhase("assigning");
+    scheduleAssignment();
+  }
+  function scheduleAssignment() {
+    clearTimeout(assignmentHandle);
+    const current=session;
+    assignmentHandle=setTimeout(()=>{
+      if(session!==current || session.phase!=="assigning")return;
+      if(!session.assignment)assign();
+      setPhase("brief");
+    },1400);
+  }
+  function assignmentPage() {
+    app.innerHTML='<section class="processing center-card" role="status">'+
+      '<div class="processing-spinner" aria-hidden="true"></div><div class="eyebrow">Session setup</div>'+
+      '<h1>Preparing your roles</h1><p>We are working on the condition assignment. Both players will receive their roles next.</p></section>';
+  }
+  function assign() {
+    let a;
+    if(session.mode==="manual" || session.practice) {
+      const c=session.requestedCell||"DD", v=Number(session.variant||0);
+      a={cell:c,roles:c[0]==="A"?(v?["E","E"]:["F","F"]):(v?["E","F"]:["F","E"])};
+    } else {
+      const f=session.formOrder;
+      if(!ledger.bags[f].length) {
+        ledger.bags[f]=shuffle(["AS","AD","DS","DD"].flatMap(c=>[0,1].map(v=>({
+          cell:c,roles:c[0]==="A"?(v?["E","E"]:["F","F"]):(v?["E","F"]:["F","E"])
+        }))));
+      }
+      a=ledger.bags[f].pop();ledger.allocated++;store(LEDGER,ledger);
+    }
+    session.assignment=a;session.players.forEach((p,i)=>p.role=a.roles[i]);
+    session.log.push({type:"assigned",at:stamp(),cell:a.cell});
+  }
+  function landingPage() {
+    const resume=!!session;
+    app.innerHTML=`
+      <section class="hero">
+       <div class="hero-art" aria-hidden="true"></div>
+       <div class="hero-copy"><div class="eyebrow">Forest management simulation</div>
+       <h1>A forest of decisions.</h1>
+       <p>Explore how financial and ecological priorities shape choices across a 60-year forest cycle.</p></div>
+      </section>
+      <div class="layout">
+       <section class="panel">
+        <div class="eyebrow">Facilitator workspace</div><h2>Start a study session</h2>
+        <p class="muted">Set up one pair of players. The game runs entirely in this browser.</p>
+        ${resume?'<div class="notice info">A session is saved on this device. <button class="secondary" data-act="resume">Resume session</button></div><hr class="divider">':""}
+        <form id="setupForm">
+         <div class="field"><label for="pairId">Pair ID</label><input id="pairId" name="pairId" maxlength="32" required value="PAIR-${String(ledger.formsUsed+1).padStart(3,"0")}" pattern="[A-Za-z0-9_-]+" title="Use letters, numbers, underscores or hyphens"><span class="hint">Use a study code, never a participant name.</span></div>
+         <div class="fields2">
+          <div class="field"><label for="name1">Player 1 name or nickname</label><input id="name1" name="name1" maxlength="24" placeholder="Player 1"></div>
+          <div class="field"><label for="name2">Player 2 name or nickname</label><input id="name2" name="name2" maxlength="24" placeholder="Player 2"></div>
+         </div><p class="hint">Optional. Nicknames are used in spoken handoffs and saved in session JSON. Use pseudonyms for research.</p>
+         <div class="field"><label for="allocation">Condition assignment</label><select id="allocation" name="allocation">
+           <option value="random">Balanced random assignment</option><option value="manual">Manual assignment from study list</option>
+         </select></div>
+         <div id="manualFields" hidden><div class="fields2">
+          <div class="field"><label for="cell">Condition</label><select id="cell" name="cell">${Object.entries(cellNames).map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join("")}</select></div>
+          <div class="field"><label for="variant">Role order</label><select id="variant" name="variant"><option value="0">F first</option><option value="1">E first</option></select></div>
+         </div><div class="field"><label for="formChoice">Baseline test form</label>
+          <select id="formChoice" name="formChoice"><option value="auto">Alternate locally</option><option value="A">Form A, then B</option><option value="B">Form B, then A</option></select></div>
+          <p class="hint">Aligned pairs both receive the first role. Divergent pairs receive one of each. Use the assigned form order from your study list.</p></div>
+         <div class="field"><label for="answerMode">Question interaction for both players</label>
+          <select id="answerMode" name="answerMode"><option value="cards">Answer cards</option><option value="dropdown">Dropdown list</option><option value="keypad">Letter keypad</option></select>
+          <span class="hint">All formats use the same questions, answers and scoring.</span></div>
+         <label class="checkline"><input type="checkbox" required name="consent"> <span>I confirm that both participants have consented under the study procedure.</span></label>
+         <div class="bottom-bar"><button class="primary" type="submit">Begin session →</button><button type="button" class="ghost" data-act="practice">Try practice game</button></div>
+        </form>
+        <hr class="divider"><div class="actions"><button class="ghost" data-act="import">Import session JSON</button>
+        ${session?'<button class="ghost" data-act="export-json">Export saved session</button>':""}</div>
+       </section>
+       <aside class="panel">
+        <div class="eyebrow">Study at a glance</div><h2>Two factors, four conditions</h2>
+        <div class="rule-list">
+         <div class="rule"><span class="symbol gold">F</span><div><b>Financial Steward</b><p>Prioritize timber income, cash and net present value.</p></div></div>
+         <div class="rule"><span class="symbol teal">E</span><div><b>Ecological Steward</b><p>Prioritize carbon, deadwood and soil water.</p></div></div>
+         <div class="rule"><span class="symbol">A</span><div><b>Role composition</b><p>Aligned F/F or E/E pairs, or divergent F/E pairs.</p></div></div>
+         <div class="rule"><span class="symbol">B</span><div><b>Player interaction</b><p>Three minutes of private reflection or structured discussion.</p></div></div>
+        </div><hr class="divider"><p class="hint">Individual choices and tests are saved locally. Export records after each session. The simulation is a study prototype and needs validation before research use.</p>
+       </aside>
+      </div>`;
+    $("allocation").addEventListener("change",()=>{$("manualFields").hidden=$("allocation").value!=="manual";});
+    $("setupForm").addEventListener("submit",e=>{
+      e.preventDefault();const fd=new FormData(e.target),id=String(fd.get("pairId")).trim();
+      if(!/^[A-Za-z0-9_-]{1,32}$/.test(id)){toast("Enter a valid study code.");return;}
+      const start=()=>newSession(id,fd.get("allocation"),fd.get("cell"),fd.get("variant"),false,fd.get("formChoice"),fd.get("answerMode"),[fd.get("name1"),fd.get("name2")]);
+      if(session && session.phase!=="results") confirmModal("Replace saved session","Export the current session first if you need its records. Starting a new session replaces the saved session on this device.","Replace and start",start);
+      else start();
+    });
+  }
+  function updateChrome() {
+    const status=$("playerStatus"),dock=$("actionDock");
+    const active=!!session && !landing;
+    status.hidden=!active;dock.hidden=!active;
+    document.body.classList.toggle("has-dock",active);
+    if(!active)return;
+    const shared=["brief","assigning","onboarding","opening","advancing","event","harvest"].includes(session.phase) ||
+      (session.phase==="interaction" && session.assignment?.cell[1]==="D");
+    const facilitator=session.phase==="results";
+    const phaseLabels={pre:"Baseline questions",assigning:"Preparing roles",brief:"Forest briefing",onboarding:"Forest basics",opening:"Year 0",advancing:"Advancing time",
+      initial:"Initial plan",interaction:"Reflection / discussion",final:"Final plan",event:"Field report",
+      harvest:"Final harvest",post:"Post-game questions",checks:"Study checks",results:"Results"};
+    const phase=phaseLabels[session.phase]||"Session";
+    const showRole=!session.handoff && !["pre","assigning","results"].includes(session.phase);
+    const chips=[0,1].map(i=>{
+      const current=!facilitator && session.phase!=="assigning" && (shared || session.player===i);
+      const role=showRole && (current||session.phase==="brief")?session.players[i].role:null;
+      const state=facilitator?"Complete":session.phase==="assigning"?"Preparing":current?(session.handoff?"Next to play":shared?"Together":"Active now"):"Waiting";
+      return '<div class="player-chip '+(current?"current":"")+'"><span class="player-dot"></span><b>'+esc(playerName(i))+'</b><small>'+state+'</small>'+
+        (role?'<span class="status-role">'+esc(roleNames[role])+'</span>':"")+'</div>';
+    }).join("");
+    let budget="";
+    if(["initial","final"].includes(session.phase) && !session.handoff){
+      const p=session.players[session.player],plan=planFor(p,session.phase);
+      if(plan){
+        const spent=costOf(p.forest,plan),balance=p.forest.cash-spent;
+        budget='<div class="floating-budget '+(balance<0?"over-budget":"")+'" aria-label="Planning budget" aria-live="polite">'+
+          '<div><small>Starting cash</small><b>'+money(p.forest.cash)+'</b></div>'+
+          '<div><small>Planning costs</small><b>−'+money(spent)+'</b></div>'+
+          '<div><small>Balance</small><b>'+money(balance)+'</b></div></div>';
+      }
+    }
+    const statusHtml='<div class="status-inner"><span class="status-phase">'+esc(phase)+(session.round!==undefined && ["initial","interaction","final","event"].includes(session.phase)?" · Year "+years[session.round]:"")+'</span><div class="player-chips">'+chips+'</div></div>'+budget;
+    if(lastStatusMarkup!==statusHtml){status.innerHTML=statusHtml;lastStatusMarkup=statusHtml;}
+    let hint=phase, buttons="";
+    const btn=(act,label,enabled=true,cls="primary")=>'<button class="'+cls+'" data-act="'+act+'" '+(enabled?"":"disabled")+'>'+label+'</button>';
+    if(session.handoff){hint="Pass the device to "+playerName(session.player);buttons=btn("unlock","Continue privately");}
+    else if(session.phase==="assigning"){hint="Preparing both roles…";}
+    else if(session.phase==="brief"){buttons=btn("begin-onboarding","Learn forest basics →");}
+    else if(session.phase==="onboarding"){
+      const step=session.tutorialStep||0;
+      hint="Forest basics · "+(step+1)+" of "+tutorialPages.length;
+      buttons=btn("tutorial-back","Back",step>0,"ghost")+
+        (step===tutorialPages.length-1?btn("start-round","Start year 0 →"):btn("tutorial-next","Next topic →"));
+    }
+    else if(session.phase==="opening" || session.phase==="advancing"){hint="The forest timeline is opening…";}
+    else if(["initial","final"].includes(session.phase)){
+      const p=session.players[session.player],plan=planFor(p,session.phase);
+      const reason=session.phase==="initial"?p.reasonDraft:p.finalReason;
+      const error=E.validate(p.forest,plan);
+      const ready=!error && !!reason && reason.trim().length>=5;
+      hint=error||(!reason||reason.trim().length<5?"Add a reason of at least 5 characters.":"Plan ready to lock.");
+      buttons=btn("lock-plan",!reason || reason.trim().length<5?"Add reason →":session.phase==="initial"?"Lock initial plan →":"Lock final plan →",!error);
+    } else if(["pre","post"].includes(session.phase)){
+      const answered=session.players[session.player][session.phase].answers[quizIndex]!==null;
+      hint=answered?"Answer selected.":"Select an answer to continue.";
+      buttons=btn("quiz-back","Previous",quizIndex>0,"ghost")+btn("quiz-next",quizIndex===7?"Finish test →":"Next question →",answered);
+    } else if(session.phase==="interaction"){
+      const clock=session.clock,done=clock && !clock.paused && Date.now()>=clock.end;
+      hint="Timer controls · early skips are logged.";
+      buttons=done?btn("timer-finish","Continue →"):
+        (!clock?btn("timer-start","Start timer"):clock.paused?btn("timer-resume","Resume timer"):btn("timer-pause","Pause",true,"ghost"))+
+        btn("timer-skip","Skip timer",true,"secondary");
+    } else if(session.phase==="event"){buttons=session.eventRevealed?btn("event-next",session.round<2?"Continue to year "+years[session.round+1]+" →":"Complete final harvest →"):btn("reveal-event","Reveal field report");}
+    else if(session.phase==="harvest"){buttons=btn("begin-post","Begin private posttest →");}
+    else if(session.phase==="checks"){
+      const checks=session.players[session.player].checks;
+      hint="Complete the private study checks.";
+      buttons=btn("ask-checks","Open checks →");
+    } else if(session.phase==="results"){hint="Facilitator · export records before the next pair.";buttons=btn("home","Set up next pair",true,"secondary");}
+    if($("dockHint").textContent!==hint)$("dockHint").textContent=hint;
+    if(lastDockMarkup!==buttons){$("dockActions").innerHTML=buttons;lastDockMarkup=buttons;}
+  }
+  function render(){renderContent();updateChrome();}
+  function curtain() {
+    const name=playerName(session.player);
+    app.innerHTML=`<section class="panel center-card curtain">
+      <div class="eyebrow">Private handoff</div><h1>Pass the device.</h1>
+      ${passIllustration(session.player)}<p class="handoff-name"><strong>${esc(name)}’s turn</strong></p>
+      <p class="muted">Please pass the device to <strong>${esc(name)}</strong>. Only this player should view the next screen.</p>
+      <button class="primary" data-act="unlock">I am ${esc(name)} · Continue</button>
+      <button class="ghost" data-act="read-aloud">Read instructions</button>
+      <p class="hint" style="margin-top:16px">The previous player's answers are hidden from this screen.</p></section>`;
+  }
+  function header(title,desc,round) {
+    const p=session.players[session.player];
+    return `<div class="session-head"><div><div class="eyebrow">${session.practice?"Practice":"Study session"} · ${esc(session.id)}</div>
+      <h1>${esc(title)}</h1><p class="muted">${esc(desc)}</p></div>
+      ${round!==undefined && p.role?roleBadge(p.role):""}</div>`;
+  }
+  function rail(active) {
+    return `<nav class="rail" aria-label="Forest timeline">${[[0,"Planting"],[30,"First thinning"],[45,"Second thinning"],[60,"Final harvest"]].map(([y,n],i)=>
+      `<div class="rail-item ${i===active?"active":i<active?"done":""}"><span class="num">${i<active?"✓":y}</span><div><strong>Year ${y}</strong><small>${n}</small></div></div>`).join("")}</nav>`;
+  }
+  function briefing() {
+    const a=session.assignment,roles=a.roles;
+    app.innerHTML=header("Your forest briefing","Both players can see the assigned priorities.")+`
+      <section class="panel center-card">
+       <div class="eyebrow">Assigned condition</div><h2>${esc(cellNames[a.cell])}</h2>
+       <div class="fields2">${roles.map((r,i)=>`<div class="event-card brief-player">
+         <div class="brief-player-heading"><strong>${esc(playerName(i))}</strong><span>Pair code ${esc(session.players[i].id)}</span></div>
+         <div class="brief-role">${roleBadge(r)}</div><p style="margin-top:10px">${r==="F"?"Protect long-term financial value. Watch timber income, available cash and net present value.":"Maintain ecological outcomes. Watch carbon, deadwood and soil water."}</p></div>`).join("")}</div>
+       <p>Each player starts with six parcels and €8,000. You control your own parcels. Both roles have the same options and resources.</p>
+       <p class="notice info">${a.cell[1]==="D"?"Discussion is allowed only during the timed discussion. Each player records a private final plan.":"Work silently throughout decision rounds. Reflect independently during the timer."}</p>
+       <button class="primary" data-act="start-round">Start year 0 →</button>
+      </section>`;
+  }
+  function treeArt(kind,x,y,scale,shade) {
+    const body=kind==="BI"
+      ? '<path d="M-2 0h4l-1-20c13 3 19-9 12-17 1-13-19-20-26-8-13 6-10 23 10 25z" fill="'+shade+'"/><path d="M0-4v-27m0 12-6-8m6 2 7-8" fill="none" stroke="#e8e4ba" stroke-width="1.3"/>'
+      : kind==="PI"
+      ? '<path d="M-2 0h4v-19c11 2 18-3 15-10 4-7-8-16-16-14-6-6-18 2-17 9-9 7 0 16 15 15z" fill="'+shade+'"/><path d="M0-4v-22m0 9-8-8" stroke="#624e34" fill="none" stroke-width="1.5"/>'
+      : '<path d="M-2 0h4v-9l14 3-8-11 6 1-9-13 5 2L0-54l-12 27 5-2-9 13 6-1-8 11 16-3z" fill="'+shade+'"/><path d="M0-47v36" stroke="#98b278" opacity=".5" stroke-width="1.2"/>';
+    return '<g transform="translate('+x+' '+y+') scale('+scale+')">'+body+'</g>';
+  }
+  function speciesPortrait(id) {
+    const crown=id==="SP"
+      ? '<path fill="#285a43" d="M50 5 34 31 40 29 26 49 34 47 21 65 50 59 79 65 66 47 74 49 60 29 66 31Z"/>'+
+        '<path fill="#4a8060" d="M50 5 34 31 40 29 26 49 34 47 21 65 50 59Z"/><path fill="#63936a" d="M50 5 40 29 50 26 60 29Z"/>'
+      : id==="PI"
+      ? '<path fill="#52764b" d="M13 38 22 22 38 19 46 10 62 15 71 24 85 29 91 40 77 48 53 44 31 50Z"/>'+
+        '<path fill="#78965a" d="M13 38 22 22 38 19 46 10 55 27 34 34Z"/><path fill="#3c6546" d="M55 27 71 24 91 40 77 48 53 44Z"/>'
+      : '<path fill="#9b9e46" d="M19 36 27 21 39 15 48 8 64 14 74 25 83 36 77 49 60 56 39 53 23 48Z"/>'+
+        '<path fill="#bec26a" d="M19 36 27 21 39 15 48 8 52 30 37 39Z"/><path fill="#808b39" d="M52 30 74 25 83 36 77 49 60 56Z"/>';
+    const trunk=id==="BI"?'#f4eed9':'#74563a';
+    return '<svg class="species-portrait" viewBox="0 0 100 88" aria-hidden="true">'+
+      '<path fill="#dce8d1" d="M0 0H100V88H0Z"/><path fill="#c4d5b2" d="M0 62 26 49 57 59 82 48 100 55V88H0Z"/>'+
+      '<ellipse cx="50" cy="79" rx="32" ry="5" fill="#a2b795"/>'+
+      '<path fill="'+trunk+'" d="M46 80 48 35 54 35 56 80Z"/>'+crown+
+      (id==="BI"?'<path d="M47 61l7 1m-7 7 6 1" stroke="#766b55" stroke-width="2"/>':"")+'</svg>';
+  }
+  function riskConsole(st,plot) {
+    const priceRisk=riskScenario==="price",base=E.stressOptions(st,selected,0);
+    const proxyPrice=20+30*(st.year===45?0.5:0.15)+st.price;
+    const opts=base.map(o=>{
+      const species=st.year===0?o.id:plot.species;
+      const loss=riskScenario==="grazing" && species==="SP"?0:riskLoss;
+      return {label:o.label,before:priceRisk?o.standing*proxyPrice:o.standing,
+        after:priceRisk?o.standing*(proxyPrice-10):o.standing*(1-loss)};
+    });
+    const max=Math.max(...opts.map(o=>o.before),1),format=v=>priceRisk?money(v):num(v)+" m³";
+    const graphic=o=>{
+      if(riskView==="tiles"){
+        const filled=Math.round(o.before/max*20),remaining=Math.round(o.after/max*20);
+        return '<div class="risk-tiles" aria-hidden="true">'+Array.from({length:20},(_,i)=>
+          '<i class="'+(i<remaining?"remaining":i<filled?"lost":"empty")+'"></i>').join("")+'</div>';
+      }
+      return '<div class="risk-track" aria-hidden="true"><span class="risk-total" style="width:'+(100*o.before/max)+'%"><i style="width:'+(o.before?100*o.after/o.before:0)+'%"></i></span></div>';
+    };
+    const note=priceRisk?"A €10/m³ fall applied to an illustrative standing timber value at the current stage. Actual sale receipts depend on harvest timing.":
+      riskScenario==="grazing"?"In this scenario, pine and birch can lose volume. Spruce is unaffected.":
+      "In this scenario, all species can lose standing volume.";
+    return '<section id="riskConsole" class="risk-console" aria-label="Risk comparison"><div class="risk-head"><div><div class="eyebrow">What-if explorer</div>'+
+      '<h2>Compare possible losses</h2></div><label class="risk-plot-label">Plot <select id="riskPlot">'+
+      st.plots.map((q,i)=>'<option value="'+i+'" '+(i===selected?"selected":"")+'>'+q.id+'</option>').join("")+'</select></label></div>'+
+      '<div class="risk-controls"><div class="risk-switch" aria-label="Risk scenario">'+[["storm","Storm"],["grazing","Grazing"],["price","Price fall"]].map(([v,n])=>
+        '<button data-act="risk-scenario" data-v="'+v+'" aria-pressed="'+(riskScenario===v)+'">'+n+'</button>').join("")+'</div>'+
+      (!priceRisk?'<div class="risk-switch" aria-label="Hypothetical volume loss">'+[0,0.2,0.4].map(f=>
+        '<button id="risk-'+f+'" data-act="risk-level" data-v="'+f+'" aria-pressed="'+(riskLoss===f)+'">'+Math.round(f*100)+'% loss</button>').join("")+'</div>':"")+
+      '<div class="risk-switch" aria-label="Chart display">'+[["bars","Bars"],["tiles","Tiles"],["table","Table"]].map(([v,n])=>
+      '<button data-act="risk-view" data-v="'+v+'" aria-pressed="'+(riskView===v)+'">'+n+'</button>').join("")+'</div></div>'+
+      (riskView==="table"?'<div class="table-wrap"><table><thead><tr><th>Option</th><th>Before</th><th>Lost</th><th>Remaining</th></tr></thead><tbody>'+
+        opts.map(o=>'<tr><th scope="row">'+esc(o.label)+'</th><td>'+format(o.before)+'</td><td>'+format(o.before-o.after)+'</td><td>'+format(o.after)+'</td></tr>').join("")+
+        '</tbody></table></div>':
+        '<div class="risk-bars">'+opts.map(o=>'<div class="risk-row"><b>'+esc(o.label)+'</b>'+graphic(o)+
+        '<span>'+format(o.after)+' remaining of '+format(o.before)+'</span></div>').join("")+'</div>')+
+      '<p class="hint"><span class="legend-dot green"></span> Remaining <span class="legend-dot amber"></span> Lost · '+note+
+      ' Scenarios do not give event probabilities. Insurance and future growth are excluded.</p></section>';
+  }
+  function parcelArt(kind,id,stock,year) {
+    const palettes={
+      PI:["#dbe5b9","#aabf88","#537844"],SP:["#d3e2be","#99b48c","#315f42"],
+      BI:["#e9e5bd","#bdc18c","#8a954e"],none:["#dfe8cc","#b9ca9f","#79956b"]
+    };
+    const [sky,ground,tree]=palettes[kind]||palettes.none;
+    let trees="";
+    const count=kind?Math.max(3,Math.min(11,Math.round(4+stock/28))):0;
+    for(let i=0;i<count;i++){
+      const col=i%4,row=Math.floor(i/4);
+      const x=22+col*44+((id*7+i*3)%9),y=61+row*25+((id*3+i*5)%8);
+      trees+='<ellipse cx="'+x+'" cy="'+y+'" rx="13" ry="3" fill="#334d30" opacity=".2"/>'+
+        treeArt(kind,x,y,.54+((id+i*2)%5)*.045,tree);
+    }
+    return `<svg class="parcel-art" viewBox="0 0 200 150" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <rect width="200" height="150" fill="${sky}"/>
+      <path d="M-10 67Q34 34 85 61T210 46V150H-10Z" fill="${ground}"/>
+      <path d="M-10 98Q45 59 92 90T210 77V150H-10Z" fill="${ground}"/>
+      <g fill="none" stroke="#f7f5d6" opacity=".45" stroke-width="1.1">
+       <path d="M-10 111Q42 72 92 103T210 90M-10 121Q41 81 94 113T210 100M-10 132Q42 92 96 124T210 110M-10 143Q42 103 98 135T210 121"/>
+      </g>${trees}
+      ${kind?"":'<g fill="#829a6e" opacity=".7"><path d="m43 82 6-9 7 9-7 3zM106 68l5-8 7 8-7 3zM150 98l6-9 8 9-7 4z"/></g>'}
+      <path d="M0 145q50-12 97-2t103-4v11H0z" fill="#547442" opacity=".25"/>
+    </svg>`;
+  }
+  function roleReminder(role) {
+    return role==="F"
+      ? '<div class="role-reminder financial"><span class="role-token">F</span><div><b>Financial Steward</b><small>Your priority is long-term financial value. Consider cash, timber income and net present value.</small></div></div>'
+      : '<div class="role-reminder ecological"><span class="role-token">E</span><div><b>Ecological Steward</b><small>Your priority is ecological outcomes. Consider carbon, deadwood and soil water.</small></div></div>';
+  }
+  function missionStrip(year,stage) {
+    const missions={
+      0:["Establish the forest","Choose a species for each parcel and decide on cover.","01"],
+      30:["Manage the first harvest","Choose where to thin or retain standing timber.","02"],
+      45:["Shape the final stand","Choose what to harvest now and what to leave until year 60.","03"]
+    };
+    const [title,desc,number]=missions[year];
+    return '<div class="mission-strip"><span class="mission-number">'+number+'</span><div><div class="eyebrow">Field mission · Year '+year+'</div><strong>'+title+'</strong><p>'+desc+'</p></div><span class="mission-stage">'+(stage==="initial"?"First plan":"Final plan")+'</span><button class="field-intel" data-act="risk-intel">Field intel</button></div>';
+  }
+  function riskIntel() {
+    modal("Field intel",
+      '<p class="muted">Inspect the risks before making your plan. Both players have access to the same information.</p>'+
+      '<div class="intel-list"><div><b>Mammal grazing</b><p>Young pine and birch can lose live stocking. Storm cover does not pay for grazing.</p></div>'+
+      '<div><b>Storm damage</b><p>All species can be affected. Existing cover pays for modeled lost standing timber, while damage still occurs.</p></div>'+
+      '<div><b>Timber prices</b><p>A price fall reduces receipts from later harvests. Cover does not protect against price changes.</p></div></div>'+
+      '<p class="hint">Reports arrive after plans are locked. The event sequence is fixed in this prototype.</p>');
+  }
+  function planFor(p,stage){return stage==="initial"?p.draft:p.finalDraft;}
+  function costOf(state,plan) {
+    return (state.year===0?plan.filter(m=>m.action).length*1000:0)+plan.filter(m=>m.cover==="Y").length*E.coverCost(state.year);
+  }
+  function shieldIcon(){
+    return '<svg class="shield-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 5v6c0 5-3.5 8.5-9 11-5.5-2.5-9-6-9-11V5z" fill="currentColor"/><path d="m8 12 3 3 5-6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function futureScenarios(st,plot,plan){
+    const species=st.year===0?(plan[selected].action||"PI"):plot.species;
+    const sp=E.SPECIES[species],covered=plot.covered || plan[selected].cover==="Y";
+    let volume=st.year===0?sp.v30:plot.stock;
+    if(st.year>0 && plan[selected].action==="T")volume*=st.year===30?0.5:1/3;
+    const stormLoss=volume*.4,youngLoss=species==="SP"?0:sp.v30*.4;
+    const entries=[
+      ["storm","Storm damage","Strong winds can damage standing trees.",
+        num(stormLoss)+" m³ damaged in a 40% loss scenario. Estimated timber loss "+money(stormLoss*24.5)+
+        ". Storm cover "+(covered?"offsets this modeled loss.":"would offset this modeled loss if purchased."),.4],
+      ["grazing","Mammal grazing","Animals can damage young trees.",
+        "Young-stand example: "+num(youngLoss)+" m³ less year 30 potential for "+sp.name+
+        ". Spruce is unaffected in this model. Storm cover does not pay for grazing.",youngLoss?0.4:0],
+      ["price","Timber price fall","Lower prices reduce the value of wood sold.",
+        "A €10/m³ fall reduces the illustrative standing value of "+num(volume)+" m³ by "+money(volume*10)+
+        ". Actual receipts depend on when wood is sold. Storm cover does not pay for price changes.",null]
+    ];
+    return '<section class="future-section"><div class="eyebrow">Explore uncertain futures</div>'+
+      '<h2>Why might losses happen?</h2><p class="hint">Expand a scenario for Plot '+plot.id+' · '+esc(sp.name)+
+      (st.year===0 && !plan[selected].action?" (example species)":"")+'. These are illustrative consequences. The model uses a fixed event sequence and does not assign probabilities.</p>'+
+      '<div class="future-grid">'+entries.map(([icon,title,desc,detail,loss])=>
+        '<details class="future-card"><summary>'+visualIcon(icon)+'<span><b>'+title+'</b><small>'+desc+'</small></span><i aria-hidden="true">⌄</i></summary>'+
+        '<div class="future-detail">'+(loss!==null?'<div class="future-loss-track" aria-hidden="true"><i style="width:'+loss*100+'%"></i></div>':"")+
+        '<p>'+esc(detail)+'</p></div></details>').join("")+'</div></section>';
+  }
+  function plotExposure(st,q,m){
+    const species=st.year===0?m.action:q.species;
+    if(!species)return '<div class="plot-exposure pending">Choose a species to see its storm exposure.</div>';
+    let stock=st.year===0?E.SPECIES[species].v30:q.stock;
+    if(st.year>0 && m.action==="T")stock*=st.year===30?0.5:1/3;
+    const gross=stock*0.4*24.5,covered=q.covered || m.cover==="Y",net=covered?0:gross;
+    return '<div class="plot-exposure"><div class="exposure-heading"><b>Storm exposure</b><span>'+ (covered?"Covered":"Uninsured")+'</span></div>'+
+      '<div class="exposure-track"><i style="width:'+(gross?100*net/gross:0)+'%"></i></div>'+
+      '<strong>'+money(net)+' net loss</strong><small>40% volume-loss scenario · '+money(gross)+' before cover. '+
+      (st.year===0?"Uses year 30 potential. ":"")+'Premium excluded. Trees can still be damaged.</small></div>';
+  }
+  function thinningOption(st,q,value,chosen,i){
+    const thin=value==="T",fraction=st.year===30?0.5:2/3,saw=st.year===30?0.15:0.5;
+    const sold=thin?q.stock*fraction:0,remaining=q.stock-sold,receipts=sold*(20+30*saw+st.price);
+    const carbon=E.indicators({...q,stock:remaining}).carbon;
+    const pro=thin?"Receives timber income now. Less standing volume remains exposed to storm damage.":
+      "Keeps more timber growing and retains more standing carbon now.";
+    const con=thin?"Leaves less standing timber and carbon immediately after the cut.":
+      "No timber income now. More standing timber remains exposed to damage and price changes.";
+    return '<button id="plot-'+i+'-'+value+'" class="plot-option thin-choice '+(chosen?"chosen":"")+'" data-act="plot-action" data-i="'+i+'" data-v="'+value+'" aria-pressed="'+chosen+'">'+
+      '<b>'+(thin?"Thin now":"Do not thin")+'</b><span class="thin-figures"><strong>'+money(receipts)+'</strong> estimated receipts</span>'+
+      '<span class="thin-figures">'+num(remaining)+' m³ remains</span><span class="thin-figures">Carbon index '+num(carbon)+' / 100</span>'+
+      '<span class="tradeoff"><b>Pro</b> '+pro+'</span><span class="tradeoff"><b>Con</b> '+con+'</span></button>';
+  }
+  function plotCard(st,q,i,m) {
+    const choices=st.year===0?Object.entries(E.SPECIES).map(([v,sp])=>[v,sp.name,sp.v30+" m³ at year 30"]):
+      [["T","Thin",thinningPreview(st,q)],["D","Do not thin","€0 now · Keep "+num(q.stock)+" m³"]];
+    const covered=q.covered || m.cover==="Y",kind=st.year===0?m.action:q.species;
+    const compact=st.year===0 && !!m.action && !changingPlots.has(i);
+    const visible=compact?choices.filter(([v])=>v===m.action):choices;
+    return '<article id="plot-card-'+i+'" class="plot-card '+(m.action?"planned":"unplanned")+'">'+
+      '<div class="plot-heading"><div><div class="eyebrow">One hectare</div><h3>Plot '+q.id+'</h3></div>'+
+      '<div class="plot-badges"><span class="plot-decision '+(m.action?"decided":"pending")+'"><span aria-hidden="true">'+(m.action?"✓":"○")+'</span> '+
+      (m.action?"Choice set":"Decision pending")+'</span>'+
+      (covered?'<span class="shield-badge">'+shieldIcon()+' Insured</span>':"")+'</div></div>'+
+      '<div class="plot-land">'+parcelArt(kind,q.id,st.year===0?100:q.stock,st.year)+'</div>'+
+      '<div class="plot-body"><div class="field-label">'+(compact?"Selected species":st.year===0?"Choose a tree species":"Choose what to do")+'</div>'+
+      '<div class="plot-choices '+(compact?"selected-species":st.year===0?"species-options":"thin-options")+'">'+
+      (st.year>0?["T","D"].map(v=>thinningOption(st,q,v,m.action===v,i)).join(""):visible.map(([v,n,d])=>{
+        const contents=(st.year===0?speciesPortrait(v):"")+'<b>'+esc(n)+'</b><small>'+esc(d)+'</small>';
+        return compact?'<div class="plot-option chosen">'+contents+'</div>':
+          '<button id="plot-'+i+'-'+v+'" class="plot-option '+(m.action===v?"chosen":"")+'" data-act="plot-action" data-i="'+i+'" data-v="'+v+'" aria-pressed="'+(m.action===v)+'">'+contents+'</button>';
+      }).join(""))+'</div>'+
+      (st.year>0?'<p class="thin-note">Receipts are estimated timber sales before insurance. Carbon is the model’s immediate standing-stock index.</p>':"")+
+      (compact?'<button class="change-species" id="change-'+i+'" data-act="change-species" data-i="'+i+'">Change species</button>':
+        st.year===0 && m.action && changingPlots.has(i)?'<button class="change-species" data-act="cancel-change" data-i="'+i+'">Cancel change</button>':"")+
+      plotExposure(st,q,m)+
+      '<div class="plot-actions">'+(q.covered?'<span class="shield-badge">'+shieldIcon()+' Cover active</span>':
+        '<button id="cover-'+i+'" class="cover-button '+(covered?"on":"")+'" data-act="plot-cover" data-i="'+i+'" aria-pressed="'+covered+'">'+shieldIcon()+
+        (covered?"Remove cover":"Add cover · "+money(E.coverCost(st.year)))+'</button>')+
+      '<button class="plot-risk" data-act="plot-risk" data-i="'+i+'">Compare risk ↗</button></div></div></article>';
+  }
+  function pulsePlot(i){
+    const card=$("plot-card-"+i);
+    if(!card?.animate || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
+    card.animate([{transform:"scale(.985)",opacity:.8},{transform:"scale(1)",opacity:1}],{duration:220,easing:"ease-out"});
+  }
+  function renderBoard() {
+    const p=session.players[session.player],st=p.forest,stage=session.phase,plan=planFor(p,stage);
+    const spend=costOf(st,plan),complete=plan.every(x=>x.action);
+    const task=st.year===0?"Choose a tree species for each of your 6 plots. Add storm cover if you want.":
+      "For each of your 6 plots, choose whether to thin now or keep the trees growing. Review any storm cover.";
+    app.innerHTML=header(stage==="initial"?"Record your initial plan":"Record your final plan",
+      stage==="initial"?"Work privately before the reflection or discussion.":"Work privately. Review and confirm your own choices.",true)+
+      '<div class="game-layout">'+rail(session.round)+'<div class="game-content">'+
+      missionStrip(st.year,stage)+'<p class="core-task"><b>Your task</b> '+task+'</p>'+
+      '<p class="hint">The floating budget updates as you plan. Harvest receipts arrive when the plan is carried out.</p>'+
+      '<div class="plot-progress" aria-live="polite"><div><b>'+plan.filter(m=>m.action).length+' of 6 choices set</b>'+
+      '<small>Amber plots need a choice. Green plots have a choice set and can still be edited.</small></div>'+
+      '<div class="plot-progress-segments" aria-hidden="true">'+plan.map(m=>'<i class="'+(m.action?"decided":"pending")+'"></i>').join("")+'</div></div>'+
+      '<section class="bulk-panel"><div><b>Quick apply</b><small>Set the action on all six plots. Cover stays unchanged.</small></div><div class="actions">'+
+      (st.year===0?Object.entries(E.SPECIES).map(([v,sp])=>'<button class="secondary" data-act="bulk" data-v="'+v+'">'+sp.short+' all</button>').join(""):
+        '<button class="secondary" data-act="bulk" data-v="T">Thin all</button><button class="secondary" data-act="bulk" data-v="D">Do not thin any</button>')+'</div></section>'+
+      riskConsole(st,st.plots[selected])+futureScenarios(st,st.plots[selected],plan)+
+      '<div class="plot-grid '+(st.year>0?"thinning-grid":"")+'">'+st.plots.map((q,i)=>plotCard(st,q,i,plan[i])).join("")+'</div>'+
+      '<section class="panel reason-panel">'+roleReminder(p.role)+
+      '<div class="reason-summary"><div><b>'+(stage==="initial"?"Initial":"Final")+' reason</b><p class="hint">'+
+      (String(stage==="initial"?p.reasonDraft:p.finalReason).trim().length>=5?"Reason saved.":"You will be asked for a short reason before locking.")+
+      '</p></div><button class="secondary" data-act="ask-reason">Write or edit reason</button></div>'+
+      (spend>st.cash?'<p class="notice">Planned costs exceed available cash. Remove some new cover.</p>':"")+
+      '<p class="hint">Your plan stays private until both players have locked their choices.</p></section></div></div>';
+    $("riskPlot").addEventListener("change",e=>{selected=Number(e.target.value);renderBoard();$("riskPlot")?.focus({preventScroll:true});});
+    updateChrome();
+  }
+  function thinningPreview(st,plot) {
+    const fraction=st.year===30?0.5:2/3, saw=st.year===30?0.15:0.5;
+    const volume=plot.stock*fraction, price=20+30*saw+st.price;
+    return "Harvest "+num(volume)+" m³ · "+money(volume*price)+" estimated receipts";
+  }
+  function startRound() {
+    session.pending=[null,null];changingPlots.clear();
+    session.players.forEach(p=>{
+      p.draft=E.emptyPlan(p.forest);p.reasonDraft="";p.finalDraft=null;p.finalReason="";
+    });
+    setPhase("initial",0,true);
+  }
+  function lockPlan() {
+    const i=session.player,p=session.players[i],stage=session.phase;
+    const plan=planFor(p,stage),reason=stage==="initial"?p.reasonDraft:p.finalReason;
+    const error=E.validate(p.forest,plan);
+    if(error){toast(error);return;}
+    if(!reason || reason.trim().length<5){askReason();return;}
+    if(stage==="initial"){
+      session.pending[i]={plan:E.copy(plan),reason:reason.trim(),at:stamp()};
+      if(i===0)setPhase("initial",1,true);
+      else {session.players.forEach(q=>{q.finalDraft=E.copy(session.pending[session.players.indexOf(q)].plan);q.finalReason="";});
+        setPhase("interaction",0,session.assignment.cell[1]==="S");}
+    }else{
+      session.pending[i].final={plan:E.copy(plan),reason:reason.trim(),at:stamp()};
+      if(i===0)setPhase("final",1,true);
+      else resolveBoth();
+    }
+  }
+  function resolveBoth() {
+    const resolutions=session.players.map((p,i)=>E.resolve(p.forest,session.pending[i].final.plan));
+    session.players.forEach((p,i)=>{
+      const r=resolutions[i],pending=session.pending[i];
+      p.rounds.push({year:years[session.round],before:E.copy(p.forest),initial:pending.plan,initialReason:pending.reason,
+        initialAt:pending.at,final:pending.final.plan,finalReason:pending.final.reason,finalAt:pending.final.at,
+        event:r.event.id,effects:r.effects,sales:r.sales});
+      p.forest=r.state;
+    });
+    session.event=resolutions[0].event;session.eventRevealed=false;
+    session.log.push({type:"round-locked",year:years[session.round],at:stamp()});
+    setPhase("event");
+  }
+  function interactionPage() {
+    const talk=session.assignment.cell[1]==="D",p=session.players[session.player];
+    const steps=talk?[
+      [60,"State priorities","Each player has 30 seconds to state their role and initial recommendation."],
+      [90,"Name evidence","Each player has 15 seconds to name a relevant risk or indicator."],
+      [150,"Compare trade-offs","Use 60 seconds to compare consequences and alternatives."],
+      [180,"Summarize","Use 30 seconds to summarize the options. Agreement is optional."]
+    ]:[
+      [60,"Review your plan","Recall your role and check the actions you selected."],
+      [120,"Compare alternatives","Which consequence matters to your role? Consider one alternative and its trade-off."],
+      [180,"Decide independently","Review the available information. Keep or revise your plan for your own reasons."]
+    ];
+    app.innerHTML=header(talk?"Discussion window":"Private reflection",
+      talk?"Both players may speak during the timed window.":"Only "+p.id+" should view this screen.",!talk)+
+      '<section class="panel center-card curtain"><div class="eyebrow">Year '+years[session.round]+' · '+(talk?"Shared timer":esc(p.id))+'</div>'+
+      '<h2>'+(talk?"Discuss the trade-offs":"Decide in silence")+'</h2>'+
+      '<div class="timer" id="timer" role="timer">03:00</div>'+
+      (!talk?roleReminder(p.role):"")+
+      '<div class="discussion-steps">'+steps.map(([end,title,body],i)=>'<div data-step="'+i+'"><strong>'+title+'</strong><br>'+body+'</div>').join("")+'</div>'+
+      '<div class="actions" style="justify-content:center" id="timerActions"></div>'+
+      '<p class="hint" style="margin-top:14px">'+(talk?"Keep initial records private. Each player will record their final plan separately.":"Do not speak, gesture or send recommendations to your partner. The facilitator can record an early skip.")+'</p></section>';
+    timerDisplay();
+  }
+  function timerDisplay() {
+    if(!$("timer") || session.phase!=="interaction")return;
+    const clock=session.clock, now=Date.now();
+    const remaining=!clock?180000:clock.paused?clock.remaining:Math.max(0,clock.end-now);
+    const sec=Math.ceil(remaining/1000);
+    $("timer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+    const elapsed=180-sec;
+    const ends=session.assignment.cell[1]==="D"?[60,90,150,180]:[60,120,180];
+    const index=ends.findIndex(x=>elapsed<x);
+    document.querySelectorAll("[data-step]").forEach(el=>el.classList.toggle("active",Number(el.dataset.step)===(index<0?ends.length-1:index)));
+    const mode=!clock?"ready":clock.paused?"paused":remaining<=0?"done":"running";
+    const box=$("timerActions");
+    if(box.dataset.mode!==mode){
+      box.dataset.mode=mode;
+      const skip='<button class="secondary" data-act="timer-skip">Skip timer</button>';
+      box.innerHTML=mode==="ready"?'<button class="primary" data-act="timer-start">Start 3-minute timer</button>'+skip:
+        mode==="paused"?'<button class="primary" data-act="timer-resume">Resume timer</button>'+skip:
+        mode==="done"?'<button class="primary" data-act="timer-finish">Continue to private choices →</button>':
+        '<button class="ghost" data-act="timer-pause">Pause timer</button>'+skip;
+    }
+    updateChrome();
+  }
+  function questionDialog(title,body) {
+    $("questionBody").innerHTML='<div class="modal-head"><h2 id="questionTitle">'+esc(title)+'</h2>'+
+      '<button class="ghost" data-act="question-close">Close</button></div>'+body;
+    if(!$("questionModal").open)$("questionModal").showModal();
+  }
+  function closeQuestion(){if($("questionModal").open)$("questionModal").close();}
+  function askReason(){
+    const p=session.players[session.player],stage=session.phase,key=stage==="initial"?"reasonDraft":"finalReason";
+    questionDialog((stage==="initial"?"Initial":"Final")+" plan reason",
+      '<form id="reasonForm"><p>Which risk or indicator matters to your plan, and why? Remember your role.</p>'+
+      roleReminder(p.role)+'<label for="reason" class="field-label">Your reason</label>'+
+      '<textarea id="reason" required minlength="5" maxlength="1500" placeholder="Write at least 5 characters">'+esc(p[key]||"")+'</textarea>'+
+      '<div class="actions"><button class="primary" type="submit">Save reason</button></div></form>');
+    $("reasonForm").addEventListener("submit",e=>{
+      e.preventDefault();const value=$("reason").value.trim();
+      if(value.length<5){$("reason").focus();return;}
+      p[key]=value;save();soundCue("next");closeQuestion();renderBoard();
+    });
+    $("reason").focus();
+  }
+  function chooseAnswer(value){
+    if(!session || !["pre","post"].includes(session.phase) || ![-1,0,1,2].includes(value))return;
+    session.players[session.player][session.phase].answers[quizIndex]=value;save();closeQuestion();
+    quizPage(session.phase,false);updateChrome();
+  }
+  function askQuiz(){
+    const kind=session.phase,p=session.players[session.player],test=p[kind],q=E.FORMS[test.form][quizIndex];
+    const answer=test.answers[quizIndex],mode=session.answerMode||"cards";
+    const options=[...q[1],"Do not know"].map((text,i)=>({text,value:i===3?-1:i,key:"ABCD"[i]}));
+    const optionHtml=mode==="dropdown"
+      ? '<label class="field-label" for="answerSelect">Your answer</label><select id="answerSelect" class="answer-select"><option value="">Select an answer</option>'+
+        options.map(o=>'<option value="'+o.value+'" '+(answer===o.value?"selected":"")+'>'+o.key+'. '+esc(o.text)+'</option>').join("")+'</select>'+
+        '<div class="actions"><button class="primary" id="saveAnswer" data-act="save-answer" '+(answer===null?"disabled":"")+'>Save answer</button></div>'
+      : '<div class="answer-grid '+(mode==="keypad"?"keypad-grid":"")+'">'+options.map(o=>
+        '<button class="answer-card '+(answer===o.value?"chosen":"")+'" data-act="quiz-answer" data-v="'+o.value+'">'+
+        '<span class="answer-key">'+o.key+'</span><span>'+esc(o.text)+'</span></button>').join("")+'</div>';
+    questionDialog("Question "+(quizIndex+1)+" of 8",'<p class="eyebrow">Private assessment · Form '+test.form+'</p>'+
+      '<h3 class="question-prompt">'+esc(q[0])+'</h3><p class="hint">'+
+      (mode==="dropdown"?"Select an answer, then save.":mode==="keypad"?"Choose a letter or press A–D or 1–4.":"Choose one answer.")+'</p>'+optionHtml);
+    if(mode==="dropdown")$("answerSelect").addEventListener("change",e=>{
+      $("saveAnswer").disabled=e.target.value==="";
+    });
+  }
+  function quizPage(kind,prompt=true){
+    const p=session.players[session.player],test=p[kind],q=E.FORMS[test.form][quizIndex],answer=test.answers[quizIndex];
+    app.innerHTML='<div class="quiz-head">'+header(kind==="pre"?"Baseline risk questions":"Post-game risk questions",
+      "Private individual assessment · Player "+(session.player+1))+'</div>'+
+      '<section class="panel center-card quiz-panel"><div class="panel-title"><span class="eyebrow">Form '+test.form+' · Question '+(quizIndex+1)+' of 8</span><span class="chip">Private</span></div>'+
+      '<div class="progress"><span style="width:'+((quizIndex+1)*12.5)+'%"></span></div>'+
+      '<h2>Question '+(quizIndex+1)+'</h2><p class="hint">'+(answer===null?"Open the question to answer.":"Answer saved.")+'</p>'+
+      '<button class="secondary" data-act="ask-quiz">'+(answer===null?"Answer question":"Review answer")+'</button></section>';
+    if(prompt)askQuiz();
+  }
+  function nextQuiz() {
+    const p=session.players[session.player],kind=session.phase;
+    if(p[kind].answers[quizIndex]===null)return;
+    if(quizIndex<7){quizIndex++;session.quizIndex=quizIndex;save();render();window.scrollTo(0,0);return;}
+    p[kind].completed=stamp();
+    if(kind==="pre"){
+      if(session.player===0)setPhase("pre",1,true);
+      else beginAssignment();
+    }else setPhase("checks",session.player,false);
+  }
+  function askChecks(){
+    const p=session.players[session.player];if(!p.checks)p.checks={role:"",talk:"",notes:""};
+    questionDialog("Your study checks",`<form id="checksForm">
+       <div class="field"><label for="checkRole">Which priority were you assigned?</label>
+        <select id="checkRole" required><option value="">Select a response</option>
+        <option value="F">Financial</option><option value="E">Ecological</option><option value="unsure">Unsure</option></select></div>
+       <div class="field"><label for="checkTalk">Did you discuss strategy with your partner?</label>
+        <select id="checkTalk" required><option value="">Select a response</option>
+        <option value="yes">Yes</option><option value="no">No</option><option value="unsure">Unsure</option></select></div>
+       <div class="field"><label for="checkNotes">Anything that affected your play? (optional)</label>
+        <textarea id="checkNotes" maxlength="1500"></textarea></div>
+       <button class="primary" type="submit">Save checks</button></form>`);
+    $("checkRole").value=p.checks.role;$("checkTalk").value=p.checks.talk;$("checkNotes").value=p.checks.notes;
+    ["checkRole","checkTalk","checkNotes"].forEach((id,i)=>$(id).addEventListener("input",e=>{
+      p.checks[["role","talk","notes"][i]]=e.target.value;save();
+    }));
+    $("checksForm").addEventListener("submit",e=>{
+      e.preventDefault();if(!p.checks.role || !p.checks.talk)return;p.checks.completed=stamp();soundCue("next");closeQuestion();
+      if(session.player===0)setPhase("post",1,true);
+      else {session.log.push({type:"completed",at:stamp()});setPhase("results");}
+    });
+  }
+  function checksPage() {
+    const p=session.players[session.player];if(!p.checks)p.checks={role:"",talk:"",notes:""};
+    app.innerHTML=header("Your study checks","Answer privately for "+p.id)+
+      '<section class="panel center-card"><p>Complete the short private checks to continue.</p>'+
+      '<button class="secondary" data-act="ask-checks">Open study checks</button></section>';
+    askChecks();
+  }
+  function eventPage() {
+    const ev=session.event;
+    const icons={MAMMAL:"♧",STORM:"ϟ",PRICE:"↘"};
+    if(!session.eventRevealed){
+      app.innerHTML=header("Both plans are locked","A field report is ready. Reveal it together when you are ready.")+
+        '<section class="event-stage center-card"><div class="event-orbit" aria-hidden="true"><span>?</span></div><div class="eyebrow">Field dispatch · Year '+years[session.round]+'</div><h2>What happened in the forest?</h2><p>The model has advanced. Open the dispatch to learn which event occurred.</p><button class="primary" data-act="reveal-event">Reveal field report</button></section>';
+      return;
+    }
+    app.innerHTML=header("Field report revealed","Both final plans were locked before the event was applied.")+
+      '<section class="event-stage revealed center-card"><div class="event-orbit" aria-hidden="true"><span>'+icons[ev.id]+'</span></div>'+
+      '<div class="eyebrow">Field dispatch · After year '+years[session.round]+'</div><h2>'+esc(ev.title)+'</h2><p>'+esc(ev.detail)+'</p>'+
+      '<p class="hint">The same event applies to both forests. Its effect depends on each player’s choices. Individual results stay private until the posttest is complete.</p>'+
+      '<button class="primary" data-act="event-next">'+(session.round<2?'Continue to year '+years[session.round+1]:'Complete final harvest')+' →</button></section>';
+  }
+  function harvestPage() {
+    app.innerHTML=header("Year 60 · Final harvest","The remaining timber is harvested automatically.",true)+
+      `<section class="panel center-card">
+       <div class="event-card"><h2>Forest cycle complete</h2>
+       <p>Final cash flows and illustrative forest indicators have been calculated. Keep the results hidden until both players complete the posttest.</p></div>
+       <button class="primary" data-act="begin-post">Begin private posttest →</button>
+      </section>`;
+  }
+  let visibleSeries=[true,true];
+  const outcomeLabels=[["npv","Net present value"],["timber","Timber harvested"],["carbon","Carbon proxy"],["deadwood","Deadwood proxy"],["water","Soil water proxy"]];
+  function displayValue(key,value) {
+    return key==="npv"?money(value):num(value)+(key==="timber"?" m³":" / 100");
+  }
+  function radarChart() {
+    const cx=260,cy=208,r=142;
+    const point=(i,radius)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [cx+Math.cos(a)*radius,cy+Math.sin(a)*radius];};
+    const coords=pts=>pts.map(([x,y])=>x.toFixed(1)+","+y.toFixed(1)).join(" ");
+    const ring=f=>coords(Array.from({length:5},(_,i)=>point(i,r*f)));
+    const scales=[m=>Math.max(0,Math.min(100,(m.npv+8000)/200)),m=>Math.max(0,Math.min(100,m.timber/24)),
+      m=>m.carbon,m=>m.deadwood,m=>m.water];
+    const labels=["Financial value","Timber","Carbon","Deadwood","Soil water"];
+    const labelPts=[[260,34,"middle"],[420,148,"start"],[363,388,"middle"],[157,388,"middle"],[100,148,"end"]];
+    return '<svg class="radar" viewBox="0 0 520 410" role="img" aria-label="Radar chart comparing the two players on five scaled outcome measures. Exact values are in the table below.">'+
+      [0.25,0.5,0.75,1].map(f=>'<polygon points="'+ring(f)+'" fill="'+(f===1?"#edf2e8":"none")+'" stroke="#b8cbb8" stroke-width="1"/>').reverse().join("")+
+      // Draw the outer ring first so the inner rings remain visible.
+      Array.from({length:5},(_,i)=>{const [x,y]=point(i,r);return '<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="#bacbb9"/>';}).join("")+
+      [0.25,0.5,0.75,1].map(f=>'<polygon points="'+ring(f)+'" fill="none" stroke="#b8cbb8" stroke-width="1"/>').join("")+
+      session.players.map((p,j)=>{
+        if(!visibleSeries[j])return "";
+        const pts=scales.map((f,i)=>point(i,r*f(p.result.metrics)/100)),color=j===0?"#236b55":"#a15e23";
+        return '<polygon points="'+coords(pts)+'" fill="'+color+'" fill-opacity=".15" stroke="'+color+'" stroke-width="2.8" stroke-linejoin="round"/>'+
+          pts.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="'+color+'"/>').join("");
+      }).join("")+
+      labels.map((label,i)=>{const [x,y,anchor]=labelPts[i];return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#254536" font-size="12" font-weight="700">'+label+'</text>';}).join("")+
+      '<text x="266" y="207" font-size="9" fill="#53675d">0</text><text x="267" y="68" font-size="9" fill="#53675d">100</text></svg>';
+  }
+  function assessmentVisuals() {
+    if(session.practice)return "";
+    return '<section class="panel dashboard"><div class="eyebrow">Assessment results</div><h2>Before and after</h2>'+
+      '<div class="assessment-grid">'+session.players.map((p,i)=>{
+        const pre=E.score(p.pre.form,p.pre.answers),post=E.score(p.post.form,p.post.answers);
+        return '<div class="assessment-card"><b>Player '+(i+1)+' · '+roleNames[p.role]+'</b>'+
+          [["Pretest",pre],["Posttest",post]].map(([label,v])=>'<div class="score-row"><span>'+label+'</span><b>'+v+' / 8</b>'+
+            '<div class="score-track"><i style="width:'+(v/8*100)+'%"></i></div></div>').join("")+
+          '<p class="hint">Change: '+(post-pre>0?"+":"")+(post-pre)+' points</p></div>';
+      }).join("")+'</div><p class="hint">Draft eight-item assessments. Scores reflect correct answers and are not validated measures of risk understanding.</p></section>';
+  }
+  function resultsPage() {
+    const players=session.players;
+    const changes=p=>p.rounds.reduce((n,r)=>n+r.initial.filter((m,i)=>m.action!==r.final[i].action||m.cover!==r.final[i].cover).length,0);
+    app.innerHTML=header("Session complete","Facilitator view · individual results are now visible.")+
+      '<div class="notice info">These outputs come from the illustrative local model. Export the records before starting another pair.</div>'+
+      '<section class="panel dashboard"><div class="eyebrow">Forest outcome dashboard</div><h2>Compare the two forests</h2>'+
+      '<div class="dashboard-grid"><div class="chart-panel">'+radarChart()+
+      '<div class="chart-legend">'+players.map((p,i)=>'<button class="series-toggle series-'+i+'" data-act="toggle-series" data-i="'+i+'" aria-pressed="'+visibleSeries[i]+'"><i></i> Player '+(i+1)+' · '+roleNames[p.role]+'</button>').join("")+'</div></div>'+
+      '<div><h3>Outcome table</h3><div class="table-wrap"><table class="outcome-table"><thead><tr><th>Measure</th><th>Player 1</th><th>Player 2</th></tr></thead><tbody>'+
+      outcomeLabels.map(([k,label])=>'<tr><th scope="row">'+label+'</th>'+players.map(p=>'<td>'+displayValue(k,p.result.metrics[k])+'</td>').join("")+'</tr>').join("")+
+      '</tbody></table></div><p class="hint">Radar display scales: financial value −€8,000 to €12,000, timber 0 to 2,400 m³, ecological indices 0 to 100. Values outside the display range are capped on the chart. The table shows raw results.</p></div></div></section>'+
+      '<section class="panel dashboard"><div class="eyebrow">Individual records</div><h2>Decisions and assessments</h2>'+
+      '<div class="table-wrap"><table class="outcome-table"><thead><tr><th>Measure</th><th>Player 1</th><th>Player 2</th></tr></thead><tbody>'+
+      [["Role",p=>roleNames[p.role]],["Final cash",p=>money(p.result.metrics.cash)],
+       ["Changed parcel choices",p=>changes(p)+" / 18"],
+       ["Pretest",p=>session.practice?"Skipped":E.score(p.pre.form,p.pre.answers)+" / 8"],
+       ["Posttest",p=>session.practice?"Skipped":E.score(p.post.form,p.post.answers)+" / 8"],
+       ["Score change",p=>session.practice?"—":String(E.score(p.post.form,p.post.answers)-E.score(p.pre.form,p.pre.answers))]
+      ].map(([label,fn])=>'<tr><th scope="row">'+label+'</th>'+players.map(p=>'<td>'+fn(p)+'</td>').join("")+'</tr>').join("")+
+      '</tbody></table></div><p class="hint">A changed parcel choice means the action or insurance choice changed between the initial and final plan.</p></section>'+
+      assessmentVisuals()+
+      '<section class="panel dashboard"><div class="eyebrow">Decision timeline</div><h2>Review the rounds</h2>'+
+      players.map((p,i)=>'<details class="round-review"><summary>Player '+(i+1)+' · '+roleNames[p.role]+'</summary>'+
+        p.rounds.map(r=>'<div class="round-line"><b>Year '+r.year+'</b><span>'+esc(({MAMMAL:"Mammal grazing",STORM:"Storm damage",PRICE:"Timber price fall"})[r.event])+'</span>'+
+          '<span>'+r.initial.filter((m,j)=>m.action!==r.final[j].action||m.cover!==r.final[j].cover).length+' / 6 changed</span></div>').join("")+'</details>').join("")+
+      '</section>'+
+      '<section class="panel dashboard"><div class="eyebrow">Research records</div><h2>Export this session</h2>'+
+      '<p class="muted">Condition · '+esc(cellNames[session.assignment.cell])+'. '+(session.practice?"Practice session.":session.mode==="manual"?"Manual assignment.":"Randomized assignment.")+'</p>'+
+      '<div class="actions"><button class="primary" data-act="export-participants">Participant CSV</button>'+
+      '<button class="secondary" data-act="export-moves">Move-level CSV</button>'+
+      '<button class="ghost" data-act="export-json">Full session JSON</button></div>'+
+      '<hr class="divider"><button class="ghost" data-act="home">Set up next pair</button></section>';
+  }
+  function renderContent() {
+    $("toolsBtn").hidden=!session || landing;
+    if(!storageOK){document.querySelector(".local-badge").textContent="Memory only · export data";}
+    if(!session || landing){landingPage();return;}
+    if(session.handoff){curtain();return;}
+    if(session.phase==="assigning")assignmentPage();
+    else if(session.phase==="pre"||session.phase==="post")quizPage(session.phase);
+    else if(session.phase==="brief")briefing();
+    else if(session.phase==="onboarding")tutorialPage();
+    else if(session.phase==="opening")openingPage();
+    else if(session.phase==="advancing")advancePage();
+    else if(session.phase==="initial"||session.phase==="final")renderBoard();
+    else if(session.phase==="interaction")interactionPage();
+    else if(session.phase==="event")eventPage();
+    else if(session.phase==="harvest")harvestPage();
+    else if(session.phase==="checks")checksPage();
+    else if(session.phase==="results")resultsPage();
+  }
+  function download(name,content,type) {
+    const blob=new Blob([content],{type}),url=URL.createObjectURL(blob);
+    const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  function csv(rows) {
+    return rows.map(row=>row.map(v=>{
+      let s=String(v??"");
+      if(typeof v==="string" && /^[\s]*[=+@\-\t\r]/.test(s))s="'"+s;
+      return '"'+s.replace(/"/g,'""')+'"';
+    }).join(",")).join("\r\n");
+  }
+  function exportSession(kind) {
+    if(!session)return;
+    const prefix="SIMAplay_"+session.id;
+    if(kind==="json"){download(prefix+"_session.json",JSON.stringify(session,null,2),"application/json");return;}
+    const cell=session.assignment?.cell||"",common=[session.id,cell,session.mode,session.practice,
+      cell?Number(cell[0]==="D"):"",cell?Number(cell[1]==="D"):"",session.answerMode||"cards"];
+    const commonHeaders=["pair_id","condition","assignment_mode","practice","role_divergent","talk","answer_mode"];
+    if(kind==="participants"){
+      const itemHeaders=["pre","post"].flatMap(t=>Array.from({length:8},(_,i)=>t+"_q"+(i+1)));
+      const answerCode=a=>a===null?"":a===-1?"DK":String.fromCharCode(65+a);
+      const rows=[[...commonHeaders,"participant_id","role","form_pre","pre_score","form_post","post_score","npv_eur","timber_m3","carbon_proxy","deadwood_proxy","water_proxy","final_cash_eur","recalled_role","reported_talk","notes","complete",...itemHeaders]];
+      session.players.forEach(p=>rows.push([...common,p.id,p.role,p.pre.form,p.pre.completed?E.score(p.pre.form,p.pre.answers):"",
+        p.post.form,p.post.completed?E.score(p.post.form,p.post.answers):"",p.result?.metrics.npv,p.result?.metrics.timber,
+        p.result?.metrics.carbon,p.result?.metrics.deadwood,p.result?.metrics.water,p.result?.metrics.cash,
+        p.checks?.role,p.checks?.talk,p.checks?.notes,session.phase==="results",
+        ...p.pre.answers.map(answerCode),...p.post.answers.map(answerCode)]));
+      download(prefix+"_participants.csv",csv(rows),"text/csv;charset=utf-8");return;
+    }
+    if(kind==="moves"){
+      const rows=[[...commonHeaders,"participant_id","role","year","parcel","species_after","initial_action","initial_cover","final_action","final_cover","changed","initial_reason","final_reason","event","opening_cash_eur","harvest_m3","harvest_eur","event_loss_m3","insurance_payout_eur","initial_at","final_at"]];
+      session.players.forEach(p=>p.rounds.forEach(r=>r.initial.forEach((m,i)=>{
+        const f=r.final[i],species=r.year===0?f.action:r.before.plots[i].species;
+        const sale=r.sales.find(x=>x.plot===i+1),effect=r.effects.find(x=>x.plot===i+1);
+        rows.push([...common,p.id,p.role,r.year,i+1,species,m.action,m.cover,f.action,f.cover,
+          m.action!==f.action||m.cover!==f.cover,r.initialReason,r.finalReason,r.event,r.before.cash,
+          sale?.volume||0,sale?.receipts||0,effect?.lostVolume||0,effect?.payout||0,r.initialAt,r.finalAt]);
+      })));
+      download(prefix+"_moves.csv",csv(rows),"text/csv;charset=utf-8");
+    }
+  }
+  function importSession(file) {
+    if(!file || file.size>5000000){toast("Choose a session JSON file under 5 MB.");return;}
+    file.text().then(text=>{
+      const s=JSON.parse(text);
+      if(!s || s.version!==1 || !/^[A-Za-z0-9_-]{1,32}$/.test(s.id) || !phases.includes(s.phase) ||
+        ![0,1,2].includes(s.round) || ![0,1].includes(s.player) || !Array.isArray(s.players) || s.players.length!==2 ||
+        s.players.some(p=>!p || !p.forest || !Array.isArray(p.forest.plots) || p.forest.plots.length!==6 ||
+          !p.pre || !p.post || !Array.isArray(p.pre.answers) || !Array.isArray(p.post.answers) ||
+          !E.FORMS[p.pre.form] || !E.FORMS[p.post.form] || !Array.isArray(p.rounds)) ||
+        (!["pre","assigning"].includes(s.phase) && (!s.assignment || !cellNames[s.assignment.cell])))
+        throw new Error("Invalid session");
+      confirmModal("Import session","This replaces the current local session. Export it first if you need to keep it.","Import",()=>{
+        session=s;landing=false;selected=0;quizIndex=Number.isInteger(s.quizIndex)&&s.quizIndex>=0&&s.quizIndex<8?s.quizIndex:0;save();render();if(s.phase==="assigning")scheduleAssignment();toast("Session imported.");
+      });
+    }).catch(()=>toast("This file is not a valid SIMAplay session."));
+  }
+  function tools() {
+    modal("Facilitator tools",`
+      <p class="notice">Facilitator view. Exports can contain private choices and role assignments. Use only after the device is out of participants' view.</p>
+      <div class="actions" style="margin:15px 0">
+       <button class="secondary" data-act="export-json">Save session JSON</button>
+       <button class="ghost" data-act="export-participants">Participant CSV</button>
+       <button class="ghost" data-act="export-moves">Move CSV</button>
+      </div>
+      <hr class="divider"><p class="hint">The randomization queue is stored on this browser. Back it up when moving to another device. Coordinate one allocation ledger across study devices.</p>
+      <div class="actions"><button class="ghost" data-act="export-ledger">Export allocation ledger</button>
+       <button class="ghost" data-act="import-ledger">Import ledger</button>
+       <button class="ghost" data-act="home">Return to setup</button></div>`);
+  }
+  function finishTimer(skipped=false) {
+    if(!session.clock && !skipped)return;
+    session.log.push({type:"interaction-finished",year:years[session.round],player:session.player,
+      skipped,elapsedSeconds:session.clock?Math.round((180000-(session.clock.paused?session.clock.remaining:Math.max(0,session.clock.end-Date.now())))/1000):0,at:stamp()});
+    if(session.assignment.cell[1]==="S" && session.player===0)setPhase("interaction",1,true);
+    else setPhase("final",0,true);
+  }
+  function beginPost() {
+    if(session.practice){setPhase("results");return;}
+    setPhase("post",0,true);
+  }
+  let importKind="session";
+  function importLedger(file) {
+    if(!file || file.size>100000){toast("Choose a valid allocation ledger.");return;}
+    file.text().then(text=>{
+      const l=JSON.parse(text);
+      if(!l || !Number.isInteger(l.formsUsed) || l.formsUsed<0 || !Number.isInteger(l.allocated) ||
+        !l.bags || !["A","B"].every(f=>Array.isArray(l.bags[f]) && l.bags[f].length<=8 &&
+          l.bags[f].every(a=>a && cellNames[a.cell] && Array.isArray(a.roles) && a.roles.length===2 &&
+            a.roles.every(r=>r==="F"||r==="E"))))throw new Error("Invalid ledger");
+      confirmModal("Replace allocation ledger","This replaces the allocation queue on this browser. Coordinate with the study lead before importing.","Import ledger",()=>{
+        ledger=l;save();toast("Allocation ledger imported.");
+      });
+    }).catch(()=>toast("This file is not a valid allocation ledger."));
+  }
+  document.addEventListener("keydown",e=>{
+    if(!session || landing || session.handoff || !["pre","post"].includes(session.phase) ||
+       session.answerMode!=="keypad" || e.altKey || e.ctrlKey || e.metaKey || e.repeat ||
+       ["INPUT","SELECT","TEXTAREA"].includes(e.target?.tagName))return;
+    const k=e.key.toUpperCase(),i="ABCD".includes(k)&&k.length===1?"ABCD".indexOf(k):["1","2","3","4"].indexOf(k);
+    if(i>=0 && $("questionModal").open){e.preventDefault();chooseAnswer(i===3?-1:i);}
+  });
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-act]");if(!b || b.disabled)return;
+    const act=b.dataset.act;
+    const cue={"plot-action":"species","plot-cover":"cover",bulk:"species","unlock":"handoff",
+      "lock-plan":"next","quiz-answer":"select","save-answer":"select","tutorial-next":"next",
+      "enter-year-zero":"time","advance-continue":"time","risk-scenario":"select","risk-view":"select","risk-level":"select"};
+    if(act==="plot-cover" && session && ["initial","final"].includes(session.phase)){
+      const p=session.players[session.player],m=planFor(p,session.phase)[Number(b.dataset.i)];
+      soundCue(m?.cover==="Y"?"remove":"cover");
+    }else if(cue[act])soundCue(cue[act]);
+    else if(!["read-aloud","close","question-close"].includes(act))soundCue("select");
+    if(act==="read-aloud"){speak(instructions(),true);return;}
+    if(act==="close"){closeModal();return;}
+    if(act==="question-close"){closeQuestion();return;}
+    if(act==="ask-quiz"){askQuiz();return;}
+    if(act==="ask-checks"){askChecks();return;}
+    if(act==="save-answer"){const v=$("answerSelect").value;if(v!=="")chooseAnswer(Number(v));return;}
+    if(act==="modal-confirm"){const fn=modalAction;closeModal();if(fn)fn();return;}
+    if(act==="focus-risk"){$("riskConsole")?.scrollIntoView({block:"start",behavior:"smooth"});return;}
+    if(act==="risk-level"){riskLoss=Number(b.dataset.v);renderBoard();$("risk-"+riskLoss)?.focus({preventScroll:true});return;}
+    if(act==="risk-scenario"){riskScenario=b.dataset.v;renderBoard();document.querySelector('[data-act="risk-scenario"][data-v="'+riskScenario+'"]')?.focus({preventScroll:true});return;}
+    if(act==="risk-view"){riskView=b.dataset.v;renderBoard();document.querySelector('[data-act="risk-view"][data-v="'+riskView+'"]')?.focus({preventScroll:true});return;}
+    if(act==="plot-risk"){selected=Number(b.dataset.i);renderBoard();$("riskConsole")?.scrollIntoView({block:"start",behavior:"smooth"});return;}
+    if(act==="change-species"){
+      const i=Number(b.dataset.i);changingPlots.add(i);renderBoard();
+      const p=session.players[session.player],v=planFor(p,session.phase)[i].action;
+      $("plot-"+i+"-"+v)?.focus({preventScroll:true});return;
+    }
+    if(act==="cancel-change"){changingPlots.delete(Number(b.dataset.i));renderBoard();$("change-"+b.dataset.i)?.focus({preventScroll:true});return;}
+    if(act==="ask-reason"){askReason();return;}
+    if(act==="plot-action" || act==="plot-cover"){
+      const p=session.players[session.player],plan=planFor(p,session.phase),i=Number(b.dataset.i);
+      if(!plan || !plan[i] || !p.forest.plots[i])return;
+      if(act==="plot-action"){plan[i].action=b.dataset.v;changingPlots.delete(i);}
+      else if(!p.forest.plots[i].covered)plan[i].cover=plan[i].cover==="Y"?"N":"Y";
+      save();renderBoard();
+      const focusId=act==="plot-cover"?"cover-"+i:p.forest.year===0?"change-"+i:"plot-"+i+"-"+b.dataset.v;
+      pulsePlot(i);$(focusId)?.focus({preventScroll:true});return;
+    }
+    if(act==="risk-intel"){riskIntel();return;}
+    if(act==="toggle-series"){const i=Number(b.dataset.i);visibleSeries[i]=!visibleSeries[i];render();return;}
+    if(act==="resume"){landing=false;render();return;}
+    if(act==="home"){closeModal();landing=true;render();window.scrollTo(0,0);return;}
+    if(act==="practice"){
+      const start=()=>newSession("PRACTICE","manual","DD",0,true);
+      if(session && session.phase!=="results")confirmModal("Replace saved session","Export the current session first if you need its records.","Start practice",start);
+      else start();return;
+    }
+    if(act==="unlock"){session.handoff=false;save();render();announce();return;}
+    if(act==="begin-onboarding" && session.phase==="brief"){session.tutorialStep=0;setPhase("onboarding");return;}
+    if(act==="tutorial-next" && session.phase==="onboarding"){session.tutorialStep=Math.min(tutorialPages.length-1,(session.tutorialStep||0)+1);save();render();window.scrollTo(0,0);announce();return;}
+    if(act==="tutorial-back" && session.phase==="onboarding"){session.tutorialStep=Math.max(0,(session.tutorialStep||0)-1);save();render();window.scrollTo(0,0);announce();return;}
+    if(act==="start-round" && session.phase==="onboarding" && session.tutorialStep===tutorialPages.length-1){
+      session.log.push({type:"onboarding-completed",version:1,at:stamp()});setPhase("opening");return;
+    }
+    if(act==="enter-year-zero" && session.phase==="opening"){closeModal();startRound();return;}
+    if(act==="advance-continue" && session.phase==="advancing" && advanceReady){completeAdvance();return;}
+    if(act==="parcel"){selected=Number(b.dataset.i);renderBoard();$("parcelInspector")?.scrollIntoView({block:"nearest",behavior:"smooth"});return;}
+    if(act==="action"||act==="bulk"){
+      const p=session.players[session.player],plan=planFor(p,session.phase);
+      if(act==="bulk"){plan.forEach(m=>m.action=b.dataset.v);changingPlots.clear();}else plan[selected].action=b.dataset.v;
+      save();renderBoard();return;
+    }
+    if(act==="lock-plan"){lockPlan();return;}
+    if(act==="timer-start"){session.clock={end:Date.now()+180000,paused:false};save();timerDisplay();return;}
+    if(act==="timer-pause" && session.clock){
+      session.clock.remaining=Math.max(0,session.clock.end-Date.now());session.clock.paused=true;
+      session.log.push({type:"timer-paused",year:years[session.round],at:stamp()});save();timerDisplay();return;
+    }
+    if(act==="timer-resume" && session.clock){
+      session.clock.end=Date.now()+session.clock.remaining;session.clock.paused=false;save();timerDisplay();return;
+    }
+    if(act==="timer-finish" && session.clock && !session.clock.paused && Date.now()>=session.clock.end){finishTimer();return;}
+    if(act==="timer-skip"){
+      confirmModal("Skip remaining time","Early skips are recorded in the session log. Follow your study procedure before continuing.","Skip timer",()=>finishTimer(true));return;
+    }
+    if(act==="quiz-answer"){chooseAnswer(Number(b.dataset.v));return;}
+    if(act==="submit-checks"){ $("checksForm").requestSubmit();return;}
+    if(act==="quiz-back"){quizIndex=Math.max(0,quizIndex-1);session.quizIndex=quizIndex;save();render();return;}
+    if(act==="quiz-next"){nextQuiz();return;}
+    if(act==="reveal-event"){session.eventRevealed=true;save();render();return;}
+    if(act==="event-next" && session.eventRevealed){
+      setPhase("advancing");return;
+    }
+    if(act==="begin-post"){beginPost();return;}
+    if(act==="export-json"){exportSession("json");return;}
+    if(act==="export-participants"){exportSession("participants");return;}
+    if(act==="export-moves"){exportSession("moves");return;}
+    if(act==="export-ledger"){download("SIMAplay_allocation_ledger.json",JSON.stringify(ledger,null,2),"application/json");return;}
+    if(act==="import"||act==="import-ledger"){
+      importKind=act==="import"?"session":"ledger";$("importFile").value="";$("importFile").click();return;
+    }
+  });
+  $("importFile").addEventListener("change",e=>{
+    const file=e.target.files[0];if(file){if(importKind==="session")importSession(file);else importLedger(file);}
+  });
+  document.addEventListener("toggle",e=>{if(e.target.matches?.(".future-card"))soundCue("select");},true);
+  $("soundBtn").addEventListener("click",()=>{
+    audioPrefs.sound=!audioPrefs.sound;store("simaplay.audio.v1",audioPrefs);audioChrome();if(audioPrefs.sound)soundCue();
+  });
+  $("voiceBtn").addEventListener("click",()=>{
+    audioPrefs.voice=!audioPrefs.voice;store("simaplay.audio.v1",audioPrefs);audioChrome();
+    if(audioPrefs.voice)speak(instructions(),true);else stopSpeech();
+  });
+  $("readBtn").addEventListener("click",()=>speak(instructions(),true));
+  $("guideBtn").addEventListener("click",guide);
+  $("toolsBtn").addEventListener("click",tools);
+  document.querySelector(".brand").addEventListener("click",e=>{
+    if(session){e.preventDefault();landing=true;render();window.scrollTo(0,0);}
+  });
+  $("modal").addEventListener("close",()=>{modalAction=null;});
+  $("modal").addEventListener("cancel",e=>{if(["opening","advancing"].includes(session?.phase))e.preventDefault();});
+  const saved=load(KEY,null);
+  if(saved && saved.version===1 && phases.includes(saved.phase) && Array.isArray(saved.players) && saved.players.length===2){
+    session=saved;quizIndex=Number.isInteger(saved.quizIndex)&&saved.quizIndex>=0&&saved.quizIndex<8?saved.quizIndex:0;
+  }
+  audioChrome();setInterval(timerDisplay,250);
+  render();
+  if(session?.phase==="assigning")scheduleAssignment();
+  if(!window.SIMAPLAY_STANDALONE && (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1")){
+    if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js")
+      .then(()=>navigator.serviceWorker.ready).then(()=>{
+        const badge=document.querySelector(".local-badge");
+        if(storageOK && badge){badge.innerHTML="<i></i> Offline ready";badge.title="Game files are cached on this browser.";}
+      }).catch(()=>{});
+  }
+})();
+
+</script>
+</body>
+</html>
